@@ -9,7 +9,7 @@
 
 @media (prefers-color-scheme: dark) {
   @theme {
-    --color-background: #0a0a0a;
+   
     --color-foreground: #ededed;
   }
 }
