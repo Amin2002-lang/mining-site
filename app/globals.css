@@ -1,21 +1,2 @@
 @import "tailwindcss";
 
-@theme {
-  
-  --color-foreground: #171717;
-  
-  --font-family-sans: system-ui, -apple-system, sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  @theme {
-   
-    --color-foreground: #ededed;
-  }
-}
-
-body {
-  color: var(--color-foreground);
-  background: var(--color-background);
-  font-family: var(--font-family-sans)
-};
