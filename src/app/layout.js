@@ -1,3 +1,4 @@
+import ClientLayout from "../components/ClientLayout";
 import "./globals.css";
 
 export const metadata = {
@@ -12,7 +13,7 @@ export default function RootLayout({ children }) {
         <link rel="icon" href="/img/log.png" type="image/png" />
       </head>
       <body>
-        {children}
+        <ClientLayout>{children}</ClientLayout>
       </body>
     </html>
   );
