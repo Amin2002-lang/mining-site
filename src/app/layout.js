@@ -8,6 +8,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="fr">
+      <head>
+        <link rel="icon" href="/img/log.png" type="image/png" />
+      </head>
       <body>
         {children}
       </body>
