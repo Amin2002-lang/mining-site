@@ -47,7 +47,7 @@ export default function HeroCarousel() {
   const slide = slides[current]
 
   return (
-<div className="relative w-full h-[600px] overflow-hidden">
+<div className="relative w-full min-h-screen overflow-hidden">
 
       <Image
         src={slide.image}
