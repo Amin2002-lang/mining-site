@@ -77,7 +77,7 @@ const Navbar = () => {
                       <div className="relative">
                         <button
                           onClick={() => handleDropdown(index)}
-                          className="flex items-center px-3 py-2 text-sm font-bold text-gray-700 hover:text-orange-600 transition-colors duration-200"
+                          className="flex items-center px-3 py-2 text-sm font-nav font-bold text-gray-700 hover:text-orange-600 transition-colors duration-200"
                         >
                           {item.name}
                           <ChevronDown className={`ml-1 w-4 h-4 transition-transform duration-200 ${
@@ -92,14 +92,14 @@ const Navbar = () => {
                                 <div key={dropdownItem.name} className="flex-1">
                                   <Link
                                     href={dropdownItem.href}
-                                    className="block text-sm font-bold text-gray-700 hover:bg-orange-50 hover:text-orange-600 mb-2 text-center"
+                                    className="block text-sm font-nav font-bold text-gray-700 hover:bg-orange-50 hover:text-orange-600 mb-2 text-center"
                                     onClick={() => setActiveDropdown(null)}
                                   >
                                     {dropdownItem.name}
                                   </Link>
                                   <div className="flex flex-col items-center gap-2">
                                     {dropdownItem.name === 'Our company' ? (
-                                      <div className="text-xs text-gray-600 p-2 text-center">
+                                      <div className="text-xs font-body-secondary text-gray-600 p-2 text-center">
                                         Unified Mining Group is a trusted contractor for surface mining and exploration drilling in Burkina Faso and West Africa. We deliver safe, efficient, and innovative solutions for grade control and drilling, ensuring project success from exploration to extraction.
                                       </div>
                                     ) : (
@@ -122,7 +122,7 @@ const Navbar = () => {
                     ) : (
                       <Link
                         href={item.href}
-                        className="px-3 py-2 text-sm font-bold text-gray-700 hover:text-orange-600 transition-colors duration-200"
+                        className="px-3 py-2 text-sm font-nav font-bold text-gray-700 hover:text-orange-600 transition-colors duration-200"
                       >
                         {item.name}
                       </Link>
@@ -133,7 +133,7 @@ const Navbar = () => {
             </div>
 
             {/* Infos contact et recherche à droite - SEULEMENT SUR DESKTOP */}
-            <div className="hidden lg:flex absolute top-2 right-0 flex-col items-end space-y-1 z-10">
+            <div className="hidden lg:flex absolute top-2 right-0 flex-col items-end space-y-1 z-10 font-body-secondary">
               <div className="flex items-center space-x-2 text-sm">
                 <Phone className="w-4 h-4" />
                 <span>+226 55 99 00 00</span>
@@ -145,7 +145,7 @@ const Navbar = () => {
               {/* Icône de recherche et champ sur la même ligne */}
               <div className="flex items-center space-x-2 mt-2">
                 <button
-                  className="bg-yellow-400 text-white p-2 rounded-full hover:bg-yellow-500"
+                  className="bg-yellow-400 text-white p-2 rounded-full hover:bg-yellow-500 font-button"
                   onClick={() => setShowSearch(!showSearch)}
                 >
                   <Search className="w-3 h-3" />
@@ -154,7 +154,7 @@ const Navbar = () => {
                   <input
                     type="text"
                     placeholder="Search..."
-                    className="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-300 w-32 h-6"
+                    className="border border-gray-300 rounded px-3 py-2 font-body-primary focus:outline-none focus:ring-2 focus:ring-gray-300 w-32 h-6"
                     autoFocus
                   />
                 )}
@@ -183,7 +183,7 @@ const Navbar = () => {
                     <div>
                       <button
                         onClick={() => handleDropdown(index)}
-                        className="flex items-center justify-between w-full px-3 py-2 text-base font-medium text-gray-700 hover:text-orange-600"
+                        className="flex items-center justify-between w-full px-3 py-2 text-base font-nav font-medium text-gray-700 hover:text-orange-600"
                       >
                         {item.name}
                         <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${
@@ -196,7 +196,7 @@ const Navbar = () => {
                             <Link
                               key={dropdownItem.name}
                               href={dropdownItem.href}
-                              className="block px-3 py-2 text-sm text-gray-600 hover:text-orange-600"
+                              className="block px-3 py-2 text-sm font-nav text-gray-600 hover:text-orange-600"
                               onClick={() => {
                                 setIsOpen(false)
                                 setActiveDropdown(null)
@@ -211,7 +211,7 @@ const Navbar = () => {
                   ) : (
                     <Link
                       href={item.href}
-                      className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-orange-600"
+                      className="block px-3 py-2 text-base font-nav font-medium text-gray-700 hover:text-orange-600"
                       onClick={() => setIsOpen(false)}
                     >
                       {item.name}
@@ -221,7 +221,7 @@ const Navbar = () => {
               ))}
               
               {/* Informations de contact dans le menu mobile */}
-              <div className="px-3 py-4 border-t border-gray-200 mt-4">
+              <div className="px-3 py-4 border-t border-gray-200 mt-4 font-body-secondary">
                 <div className="flex items-center space-x-2 text-sm text-gray-600 mb-2">
                   <Phone className="w-4 h-4" />
                   <span>+226 55 99 00 00</span>
@@ -230,13 +230,12 @@ const Navbar = () => {
                   <Mail className="w-4 h-4" />
                   <span>info@umg.bf</span>
                 </div>
-                
                 {/* Barre de recherche dans le menu mobile */}
                 <div className="mt-3">
                   <input
                     type="text"
                     placeholder="Rechercher..."
-                    className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                    className="w-full border border-gray-300 rounded px-3 py-2 font-body-primary focus:outline-none focus:ring-2 focus:ring-yellow-400"
                   />
                 </div>
               </div>

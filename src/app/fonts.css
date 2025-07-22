@@ -1,0 +1,95 @@
+/* globals.css - À ajouter à votre fichier CSS global */
+
+/* Import des polices Google Fonts optimisées */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+/* Variables CSS pour une gestion cohérente des polices */
+:root {
+  --font-heading: 'Inter', 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  --font-nav: 'Inter', 'Roboto', sans-serif;
+  --font-button: 'Inter', 'Roboto', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  --font-accent: 'Poppins', 'Inter', sans-serif;
+}
+
+/* Styles de base pour une typographie cohérente */
+html {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Optimisation du rendu des polices */
+* {
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+}
+
+/* Classes utilitaires personnalisées pour différents contextes */
+.font-professional {
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.font-heading-primary {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.font-heading-secondary {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.font-body-primary {
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+}
+
+.font-body-secondary {
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1.7;
+  color: #6b7280;
+}
+
+.font-nav {
+  font-family: var(--font-nav);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.font-button {
+  font-family: var(--font-button);
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+/* Responsive typography - adaptation aux différentes tailles d'écran */
+@media (max-width: 640px) {
+  .font-heading-primary {
+    font-size: 2.25rem;
+    line-height: 1.1;
+  }
+  
+  .font-heading-secondary {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .font-heading-primary {
+    letter-spacing: -0.03em;
+  }
+}
