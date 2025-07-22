@@ -3,9 +3,10 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 
+
 const slides = [
   {
-    image: '/img/product.jpg',
+    image: '/img/evd.png',
     title: 'Know we’ll deliver every day',
     boxes: [
       { heading: 'OUR SERVICE OFFERING', text: 'All the surface mining services you need' },
@@ -23,7 +24,7 @@ const slides = [
     ],
   },
   {
-    image: '/img/explo2.jpg',
+    image: '/img/devv.png',
     title: 'Together, we move forward',
     boxes: [
       { heading: 'SUSTAINABILITY', text: 'Responsible mining operations' },
@@ -46,7 +47,8 @@ export default function HeroCarousel() {
   const slide = slides[current]
 
   return (
-    <div className="relative w-full min-h-screen overflow-hidden">
+<div className="relative w-full h-[600px] overflow-hidden">
+
       <Image
         src={slide.image}
         alt="Background"
@@ -60,17 +62,18 @@ export default function HeroCarousel() {
         className="absolute inset-0 flex flex-col justify-center px-6 md:px-20"
         style={{ color: 'var(--color-text-light)' }}
       >
-        <h1 className="text-4xl md:text-6xl font-extrabold max-w-3xl leading-tight mb-6">
+        <h1 className="text-5xl md:text-7xl font-heading-primary font-extrabold max-w-3xl leading-tight mb-1">
           {slide.title}
         </h1>
 
-        <div className="w-20 h-1 mb-8" style={{ backgroundColor: 'var(--color-accent)' }}></div>
+        <div className="animated-bar w-30 h-2 mb-25"></div>
+
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {slide.boxes.map((box, index) => (
             <div
               key={index}
-              className="p-6 shadow-lg transition-all duration-300 rounded-sm"
+              className="p-5 shadow-lg transition-all duration-300 h-45 rounded-sm font-body-primary"
               style={{
                 backgroundColor: 'var(--color-highlight)',
                 color: 'var(--color-text-light)',
@@ -82,10 +85,10 @@ export default function HeroCarousel() {
                 e.currentTarget.style.backgroundColor = 'var(--color-highlight)'
               }}
             >
-              <p className="text-xs font-semibold uppercase mb-2">
+              <p className="text-sm font-heading-secondary uppercase mb-9 font-bold">
                 {box.heading}
               </p>
-              <p className="text-lg font-bold leading-tight">{box.text}</p>
+              <p className="text-lg font-heading-primary leading-tight font-extrabold max-w-3xl ">{box.text}</p>
             </div>
           ))}
         </div>

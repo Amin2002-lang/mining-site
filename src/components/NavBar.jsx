@@ -77,7 +77,7 @@ const Navbar = () => {
                       <div className="relative">
                         <button
                           onClick={() => handleDropdown(index)}
-                          className="flex items-center px-3 py-2 text-sm font-nav font-bold text-gray-700 hover:text-orange-600 transition-colors duration-200"
+                          className="flex items-center px-3 py-2 text-lg font-nav font-bold text-gray-700  transition-colors duration-200"
                         >
                           {item.name}
                           <ChevronDown className={`ml-1 w-4 h-4 transition-transform duration-200 ${
@@ -122,7 +122,7 @@ const Navbar = () => {
                     ) : (
                       <Link
                         href={item.href}
-                        className="px-3 py-2 text-sm font-nav font-bold text-gray-700 hover:text-orange-600 transition-colors duration-200"
+                        className="px-3 py-2 text-lg font-nav font-bold text-gray-700 transition-colors duration-200"
                       >
                         {item.name}
                       </Link>

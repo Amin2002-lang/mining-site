@@ -14,4 +14,26 @@
   --color-border-light: #e5e7eb;   /* gray-200 */
   --color-blue-strong: #1e3a8a;    /* blue-900 */
 }
+.animated-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.animated-bar::before {
+  content: "";
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background-color: var(--color-highlight-hover);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: draw-bar 5s ease-out infinite alternate;
+
+}
+
+@keyframes draw-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
 
