@@ -9,9 +9,9 @@ const slides = [
     image: '/img/evd.png',
     title: 'Know we’ll deliver every day',
     boxes: [
-      { heading: 'OUR SERVICE OFFERING', text: 'All the surface mining services you need' },
-      { heading: 'OUR COMPANY', text: 'Mine with flexibility' },
-      { heading: 'OUR PEOPLE', text: 'Working with you to achieve certainty' },
+      { heading: 'OUR SERVICE OFFERING', text: 'DRILL & BLAST, GRADE CONTROL ...' },
+      { heading: 'OUR COMPANY', text: ' An incredibly efficient hand in work!' },
+      { heading: 'OUR PEOPLE', text: 'Efficient work gives big results !' },
     ],
   },
   {
@@ -73,7 +73,7 @@ export default function HeroCarousel() {
           {slide.boxes.map((box, index) => (
             <div
               key={index}
-              className="p-5 shadow-lg transition-all duration-300 h-45 rounded-sm font-body-primary"
+              className="p-5 shadow-lg transition-all duration-300 h-40 rounded-sm font-body-primary"
               style={{
                 backgroundColor: 'var(--color-highlight)',
                 color: 'var(--color-text-light)',
@@ -95,4 +95,7 @@ export default function HeroCarousel() {
       </div>
     </div>
   )
+
 }
+
+
