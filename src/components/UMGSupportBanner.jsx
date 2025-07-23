@@ -30,16 +30,16 @@ export default function UMGSupportBanner() {
 
   return (
     <>
-      <section className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 my-8 sm:my-10 lg:my-12">
+      <section className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 my-8 sm:my-8 lg:my-15">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start lg:items-center">
           <div className="order-1 lg:order-1">
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-heading-primary font-bold mb-3 sm:mb-4 leading-tight">
+            <h1 className="text-xl sm:text-2xl lg:text-5xl font-heading-primary font-bold mb-3 sm:mb-4 leading-tight">
               Unified Mining Group: Your Trusted Mining Partner
               We offer some machinery for mining projects !
-            </h2>
+            </h1>
           </div>
           <div className="order-2 lg:order-2">
-            <p className="font-body-primary text-sm sm:text-base text-gray-700 mb-4 sm:mb-6 leading-relaxed">
+            <p className=" text-xl sm:text-2xl lg:text-xl font-body-primary text-sm sm:text-base text-gray-700 mb-4 sm:mb-6 leading-relaxed">
               You need any support for surface mining operations ?
               Any need in mining equipments ? We can provide what you need.
 
@@ -55,9 +55,11 @@ export default function UMGSupportBanner() {
         </div>
       </section>
 
+
+
       {/* Nouvelle section pour les images */}
-      <section className="max-w-8xl xl:max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 my-8 sm:my-10 lg:my-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 sm:items-center sm:justify-items-center">
+      <section className="max-w-8xl xl:max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 my-8 sm:my-10 lg:my-25">
+        <div className="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 sm:items-center sm:justify-items-center">
           {imageData.map((img, idx) => (
             <a key={img.alt} href="#" className="relative w-full h-48 sm:h-56 md:h-64 lg:h-67 rounded overflow-hidden group block">
               <img

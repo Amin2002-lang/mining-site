@@ -47,7 +47,7 @@ export default function HeroCarousel() {
   const slide = slides[current]
 
   return (
-<div className="relative w-full min-h-screen overflow-hidden">
+<div className="relative w-full h-170 overflow-hidden">
 
       <Image
         src={slide.image}
@@ -62,18 +62,21 @@ export default function HeroCarousel() {
         className="absolute inset-0 flex flex-col justify-center px-4 sm:px-6 md:px-12 lg:px-20 py-8"
         style={{ color: 'var(--color-text-light)' }}
       >
-        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-heading-primary font-extrabold max-w-full lg:max-w-3xl leading-tight mb-2 sm:mb-4 md:mb-6">
+       <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-[5rem] xl:text-[6rem] font-extrabold leading-[1.05] tracking-tight max-w-4xl">
           {slide.title}
         </h1>
 
-        <div className="animated-bar w-20 sm:w-24 md:w-30 h-1 sm:h-1.5 md:h-2 mb-8 sm:mb-12 md:mb-16 lg:mb-25"></div>
+
+       <div className="animated-bar w-20 sm:w-24 md:w-30 h-1 sm:h-1.5 md:h-2 mb-45 sm:mb-50 md:mb-45 lg:mb-45"></div>
 
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
+
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
           {slide.boxes.map((box, index) => (
             <div
               key={index}
-              className="p-3 sm:p-4 md:p-5 shadow-lg transition-all duration-300 h-32 sm:h-36 md:h-40 rounded-sm font-body-primary"
+              className="p-3 sm:p-3 md:p-5 shadow-lg transition-all duration-300 h-20 sm:h-40 md:h-45 rounded-sm font-body-primary"
               style={{
                 backgroundColor: 'var(--color-highlight)',
                 color: 'var(--color-text-light)',
