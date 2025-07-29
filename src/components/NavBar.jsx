@@ -15,18 +15,17 @@ const Navbar = () => {
       name: 'Who We Are',
       href: '/who-we-are',
       dropdown: [
-        { name: 'Our company', href: '/our company', images: ['/img/log.png'] },
-        { name: 'our team', href: '/our team', images: ['/img/sites.jpg'] },
-        { name: 'Our policy', href: '/about/histoire' },
-        { name: 'Our goal', href: '/about/leadership' },
-      
+        { name: 'Our company', href: '/about', images: ['/img/log.png'] },
+        { name: 'Our team', href: '/about/team', images: ['/img/sites.jpg'] },
+        { name: 'Our policy', href: '/about/policies' },
+        { name: 'Our goal', href: '/about/goal' },
       ]
     },
     {
       name: 'What We Do',
       href: '/What-We-Do',
       dropdown: [
-        { name: 'Drilling Service', href: '/our company', images: ['/img/sites.jpg'] },
+        { name: 'Drilling Service', href: '/about', images: ['/img/sites.jpg'] },
         { name: 'Fleet Rental', href: '/our team', images: ['/img/sites.jpg'] },
       ]
     },
@@ -54,16 +53,16 @@ const Navbar = () => {
   return (
     <>
       {/* Main Navigation */}
-      <nav className="bg-white shadow-lg sticky top-0 z-50">
+      <nav className="bg-white shadow-lg sticky top-0 z-50 ">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="flex justify-between items-center h-24">
             {/* Logo */}
-            <div className="flex-shrink-0 flex items-center">
+            <div className="flex-shrink-0 flex items-center ml-0">
               <Link href="/">
                 <img
                   src="/img/log.png"
                   alt="UMG Logo"
-                  className="h-20 w-auto"
+                  className=" px-auto h-15 w-auto mr-2 lg:ml-0 ml-[-12px]"
                 />
               </Link>
             </div>
@@ -80,9 +79,6 @@ const Navbar = () => {
                           className="flex items-center px-3 py-2 text-lg font-nav font-bold text-gray-700  transition-colors duration-200"
                         >
                           {item.name}
-                          <ChevronDown className={`ml-1 w-4 h-4 transition-transform duration-200 ${
-                            activeDropdown === index ? 'rotate-180' : ''
-                          }`} />
                         </button>
                         {activeDropdown === index && (
                           <div className="fixed left-0 mt-0 top-[96px] w-screen bg-white shadow-lg ring-black ring-opacity-5 border-none z-50">
@@ -186,9 +182,6 @@ const Navbar = () => {
                         className="flex items-center justify-between w-full px-3 py-2 text-base font-nav font-medium text-gray-700 hover:text-orange-600"
                       >
                         {item.name}
-                        <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${
-                          activeDropdown === index ? 'rotate-180' : ''
-                        }`} />
                       </button>
                       {activeDropdown === index && (
                         <div className="pl-6">
