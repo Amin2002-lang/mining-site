@@ -11,6 +11,18 @@ const OurCompanyPage = () => {
     setPlaying(prev => prev.map((v, i) => i === idx ? !v : v));
   };
 
+  // Partners data - vous pouvez remplacer ces logos par les vrais
+  const partners = [
+    { name: "Newmont", logo: "/img/1.png" },
+    { name: "Barrick", logo: "/img/2.png" },
+    { name: "AngloGold", logo: "/img/ag.png" },
+    { name: "Endeavour", logo: "/img/ag1.png" },
+    { name: "SEMAFO", logo: "/img/dep.png" },
+    { name: "Resolute", logo: "/img/devv.png" },
+    { name: "Teranga", logo: "/img/evd.png" },
+    { name: "IAMGOLD", logo: "/img/sli.png" }
+  ];
+
   return (
     <div className="min-h-screen bg-white">
       {/* Full Screen Hero Image - Responsive Heights */}
@@ -113,12 +125,98 @@ const OurCompanyPage = () => {
                 </div>
               </div>
 
+              {/* Partners Section */}
+              <div className="mb-8 lg:mb-12 px-2 sm:px-0">
+                <div className="text-center mb-8 lg:mb-12">
+                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+                    Our Trusted Partners
+                  </h2>
+                  <p className="text-base sm:text-lg lg:text-xl text-gray-700 max-w-3xl mx-auto">
+                    We collaborate with leading mining companies across West Africa to deliver exceptional results and sustainable solutions.
+                  </p>
+                </div>
+
+                {/* Partners Carousel */}
+                <div className="relative overflow-hidden bg-gray-50 rounded-xl py-8 lg:py-12">
+                  <div className="flex animate-scroll">
+                    {/* First set of partners */}
+                    {partners.map((partner, index) => (
+                      <div key={`first-${index}`} className="flex-shrink-0 mx-6 lg:mx-8">
+                        <div className="bg-white rounded-lg p-4 lg:p-6 shadow-sm hover:shadow-md transition-shadow duration-300 w-32 h-20 lg:w-40 lg:h-24 flex items-center justify-center">
+                          <img 
+                            src={partner.logo} 
+                            alt={`${partner.name} logo`}
+                            className="max-w-full max-h-full object-contain grayscale hover:grayscale-0 transition-all duration-300"
+                            onError={(e) => {
+                              // Fallback to text if image doesn't load
+                              e.target.style.display = 'none';
+                              e.target.nextSibling.style.display = 'block';
+                            }}
+                          />
+                          <span className="text-sm lg:text-base font-semibold text-gray-700 hidden">
+                            {partner.name}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                    {/* Duplicate set for seamless loop */}
+                    {partners.map((partner, index) => (
+                      <div key={`second-${index}`} className="flex-shrink-0 mx-6 lg:mx-8">
+                        <div className="bg-white rounded-lg p-4 lg:p-6 shadow-sm hover:shadow-md transition-shadow duration-300 w-32 h-20 lg:w-40 lg:h-24 flex items-center justify-center">
+                          <img 
+                            src={partner.logo} 
+                            alt={`${partner.name} logo`}
+                            className="max-w-full max-h-full object-contain grayscale hover:grayscale-0 transition-all duration-300"
+                            onError={(e) => {
+                              e.target.style.display = 'none';
+                              e.target.nextSibling.style.display = 'block';
+                            }}
+                          />
+                          <span className="text-sm lg:text-base font-semibold text-gray-700 hidden">
+                            {partner.name}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Partnership Stats */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mt-8 lg:mt-12">
+                  <div className="text-center">
+                    <div className="text-3xl lg:text-4xl font-bold text-yellow-600 mb-2">15+</div>
+                    <p className="text-gray-700">Active Partnerships</p>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-3xl lg:text-4xl font-bold text-yellow-600 mb-2">8</div>
+                    <p className="text-gray-700">Countries Served</p>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-3xl lg:text-4xl font-bold text-yellow-600 mb-2">50+</div>
+                    <p className="text-gray-700">Successful Projects</p>
+                  </div>
+                </div>
+              </div>
+
               {/* Final Text Block */}
               {/* Perenti Section */}
             </div>
           </div>
         </div>
       </div>
+
+      <style jsx>{`
+        @keyframes scroll {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .animate-scroll {
+          animation: scroll 30s linear infinite;
+        }
+        .animate-scroll:hover {
+          animation-play-state: paused;
+        }
+      `}</style>
     </div>
   );
 };
