@@ -34,14 +34,14 @@ const Navbar = () => {
       href: '/our-projects',
       dropdown: [
       
-        { name: 'Project in progress', href: '/about/securite' },
-        { name: 'Our achievements', href: '/about/carrieres' },
-         { name: 'Our location', href: '/about/carrieres' },
+        
+        { name: 'Our Projects', href: '/projects' },
+         { name: 'Our location', href: '/projects/location' },
       ]
     },
     {
       name: 'Our Partners',
-      href: '/our-partners',
+      href: '/partners',
     },
    
   ]
