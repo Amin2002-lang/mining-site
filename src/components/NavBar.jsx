@@ -24,18 +24,18 @@ const Navbar = () => {
       name: 'What We Do',
       href: '/What-We-Do',
       dropdown: [
-        { name: 'Our Service', href: '/our Service' },
+        { name: 'Our Service', href: '/whatwedo/sercice' },
         {
           name: 'Drilling Service',
           href: '/drilling-service',
           subDropdown: [
-            { name: 'Drilling and Blast', href: '/drilling/drilling-and-blast' },
-            { name: 'Equipment', href: '/drilling/equipment' },
-            { name: 'Others', href: '/drilling/others' },
-            { name: 'Rules', href: '/drilling/rules' },
+            { name: 'Drilling and Blast', href: '/whatwedo/drilling/drilling-and-blast' },
+            { name: 'Equipment', href: '/whatwedo/drilling/equipment' },
+            { name: 'Others', href: '/whatwedo/drilling/others' },
+            { name: 'Rules', href: '/whatwedo/drilling/rules' },
           ],
         },
-        { name: 'Fleet Rental', href: '/our team', images: ['/img/sites.jpg'] },
+        { name: 'Fleet Rental', href: '/whatwedo/fleetrental', images: ['/img/sites.jpg'] },
       ],
     },
     {
