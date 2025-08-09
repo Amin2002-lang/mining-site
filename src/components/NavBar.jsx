@@ -22,7 +22,7 @@ const Navbar = () => {
     },
     {
       name: 'What We Do',
-      href: '/What-We-Do',
+      
       dropdown: [
         { name: 'Our Service', href: '/whatwedo/sercice' },
         {
