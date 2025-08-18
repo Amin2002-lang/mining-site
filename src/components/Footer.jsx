@@ -7,11 +7,14 @@ const Footer = () => {
   const currentYear = new Date().getFullYear()
 
   const quickLinks = [
-    { name: 'Who We Are', href: '/who-we-are' },
-    { name: 'What We Do', href: '/what-we-do' },
-    { name: 'Our Projects', href: '/our-projects' },
-    { name: 'Our Partners', href: '/our-partners' },
-    { name: 'Contact Us', href: '/contact' }
+    { name: 'Our Company', href: '/about' },
+    { name: 'Our Team', href: '/about/team' },
+    { name: 'Our Policies', href: '/about/policies' },
+    { name: 'Our Goals', href: '/about/goal' },
+    { name: 'Projects', href: '/projects' },
+    { name: 'Location', href: '/projects/location' },
+    { name: 'Partners', href: '/partners' },
+    { name: 'Contact', href: '/contact' },
   ]
 
   const services = [

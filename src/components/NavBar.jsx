@@ -2,12 +2,15 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { ChevronDown, Menu, X, Phone, Mail, Search } from 'lucide-react'
 
 const Navbar = () => {
+
   const [isOpen, setIsOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState(null)
   const [showSearch, setShowSearch] = useState(false)
+  const pathname = usePathname();
 
   const navigationItems = [
    
@@ -25,7 +28,7 @@ const Navbar = () => {
       name: 'What We Do',
       href: '/What-We-Do',
       dropdown: [
-        { name: 'Drilling Service', href: '/about', images: ['/img/sites.jpg'] },
+        { name: 'Drilling Service', href: '/service', images: ['/img/sites.jpg'] },
         { name: 'Fleet Rental', href: '/our team', images: ['/img/sites.jpg'] },
       ]
     },
@@ -70,47 +73,74 @@ const Navbar = () => {
             {/* Desktop Navigation aligné à gauche */}
             <div className="hidden lg:block flex-1">
               <div className="ml-8 flex items-baseline space-x-4">
-                {navigationItems.map((item, index) => (
-                  <div key={item.name} className="relative">
-                    {item.dropdown ? (
-                      <div className="relative">
-                        <button
-                          onClick={() => handleDropdown(index)}
-                          className="flex items-center px-3 py-2 text-lg font-nav font-bold text-gray-700  transition-colors duration-200"
-                        >
-                          {item.name}
-                        </button>
-                        {activeDropdown === index && (
+                {navigationItems.map((item, index) => {
+                  // Un menu est actif si la route correspond exactement à un sous-menu OU à l'item principal
+                  // Un menu est actif si la route correspond exactement à un sous-menu de CE menu OU à l'item principal
+                  let isActive = false;
+                  if (item.dropdown) {
+                    isActive = item.dropdown.some((sub) => pathname === sub.href && item.dropdown.includes(sub));
+                  }
+                  if (!isActive) {
+                    isActive = pathname === item.href;
+                  }
+                  // Correction supplémentaire :
+                  // Si plusieurs menus ont des sous-menus avec le même href, seul le parent du sous-menu courant doit être actif
+                  // On cherche le parent du sous-menu courant
+                  if (!isActive && item.dropdown) {
+                    isActive = item.dropdown.some((sub) => pathname === sub.href);
+                    // Vérifie que ce menu est le seul parent du sous-menu courant
+                    if (isActive) {
+                      const parentCount = navigationItems.filter(nav => nav.dropdown && nav.dropdown.some(sub2 => sub2.href === pathname)).length;
+                      if (parentCount > 1) {
+                        // Si plusieurs parents, seul le premier parent doit être actif
+                        isActive = navigationItems.findIndex(nav => nav.dropdown && nav.dropdown.some(sub2 => sub2.href === pathname)) === index;
+                      }
+                    }
+                  }
+                  return (
+                    <div key={item.name} className="relative">
+                        {item.dropdown ? (
+                          <div className="relative">
+                            <button
+                              onClick={() => handleDropdown(index)}
+                              className={`flex items-center px-3 py-2 text-lg font-nav font-bold transition-colors duration-200 ${isActive ? 'text-yellow-400' : 'text-gray-700 hover:text-yellow-400'}`}
+                            >
+                              {item.name}
+                            </button>
+                            {activeDropdown === index && (
                           <div className="fixed left-0 mt-0 top-[96px] w-screen bg-white shadow-lg ring-black ring-opacity-5 border-none z-50">
                             <div className="border-t-4 border-blue-900"></div>
                             <div className="flex py-4 px-4 gap-6 max-w-7xl mx-auto">
-                              {item.dropdown.map((dropdownItem, idx) => (
-                                <div key={dropdownItem.name} className="flex-1">
-                                  <Link
-                                    href={dropdownItem.href}
-                                    className="block text-sm font-nav font-bold text-gray-700 hover:bg-orange-50 hover:text-orange-600 mb-2 text-center"
-                                    onClick={() => setActiveDropdown(null)}
-                                  >
-                                    {dropdownItem.name}
-                                  </Link>
-                                  <div className="flex flex-col items-center gap-2">
-                                    {dropdownItem.name === 'Our company' ? (
-                                      <div className="text-xs font-body-secondary text-gray-600 p-2 text-center">
-                                        Unified Mining Group is a trusted contractor for surface mining and exploration drilling in Burkina Faso and West Africa. We deliver safe, efficient, and innovative solutions for grade control and drilling, ensuring project success from exploration to extraction.
-                                      </div>
-                                    ) : (
-                                      dropdownItem.images && dropdownItem.images.map((imgSrc, i) => (
-                                        <img
-                                          key={i}
-                                          src={imgSrc}
-                                          alt={`${dropdownItem.name} image ${i + 1}`}
-                                          className="w-44 h-22 object-cover rounded"
-                                        />
-                                      ))
-                                    )}
+                              {item.dropdown.map((dropdownItem, idx) => {
+                                const subActive = pathname.startsWith(dropdownItem.href);
+                                return (
+                                  <div key={dropdownItem.name} className="flex-1">
+                                    <Link
+                                      href={dropdownItem.href}
+                                      className={`block text-sm font-nav font-bold mb-2 text-center transition-colors duration-200 ${subActive ? 'text-yellow-400' : 'text-gray-700 hover:text-yellow-400'}`}
+                                      onClick={() => setActiveDropdown(null)}
+                                    >
+                                      {dropdownItem.name}
+                                    </Link>
+                                    <div className="flex flex-col items-center gap-2">
+                                      {dropdownItem.name === 'Our company' ? (
+                                        <div className="text-xs font-body-secondary text-gray-600 p-2 text-center">
+                                          Unified Mining Group is a trusted contractor for surface mining and exploration drilling in Burkina Faso and West Africa. We deliver safe, efficient, and innovative solutions for grade control and drilling, ensuring project success from exploration to extraction.
+                                        </div>
+                                      ) : (
+                                        dropdownItem.images && dropdownItem.images.map((imgSrc, i) => (
+                                          <img
+                                            key={i}
+                                            src={imgSrc}
+                                            alt={`${dropdownItem.name} image ${i + 1}`}
+                                            className="w-44 h-22 object-cover rounded"
+                                          />
+                                        ))
+                                      )}
+                                    </div>
                                   </div>
-                                </div>
-                              ))}
+                                );
+                              })}
                             </div>
                           </div>
                         )}
@@ -118,13 +148,14 @@ const Navbar = () => {
                     ) : (
                       <Link
                         href={item.href}
-                        className="px-3 py-2 text-lg font-nav font-bold text-gray-700 transition-colors duration-200"
+                        className={`px-3 py-2 text-lg font-nav font-bold transition-colors duration-200 ${isActive ? 'text-yellow-400' : 'text-gray-700 hover:text-yellow-400'}`}
                       >
                         {item.name}
                       </Link>
                     )}
                   </div>
-                ))}
+                    )
+                  })}
               </div>
             </div>
 
@@ -173,45 +204,53 @@ const Navbar = () => {
         {isOpen && (
           <div className="lg:hidden">
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
-              {navigationItems.map((item, index) => (
-                <div key={item.name}>
-                  {item.dropdown ? (
-                    <div>
-                      <button
-                        onClick={() => handleDropdown(index)}
-                        className="flex items-center justify-between w-full px-3 py-2 text-base font-nav font-medium text-gray-700 hover:text-orange-600"
+              {navigationItems.map((item, index) => {
+                const isActive = item.dropdown
+                  ? item.dropdown.some((sub) => pathname.startsWith(sub.href))
+                  : pathname === item.href;
+                return (
+                  <div key={item.name}>
+                    {item.dropdown ? (
+                      <div>
+                        <button
+                          onClick={() => handleDropdown(index)}
+                          className={`flex items-center justify-between w-full px-3 py-2 text-base font-nav font-medium transition-colors duration-200 ${isActive ? 'text-yellow-400' : 'text-gray-700 hover:text-yellow-400'}`}
+                        >
+                          {item.name}
+                        </button>
+                        {activeDropdown === index && (
+                          <div className="pl-6">
+                            {item.dropdown.map((dropdownItem) => {
+                              const subActive = pathname.startsWith(dropdownItem.href);
+                              return (
+                                <Link
+                                  key={dropdownItem.name}
+                                  href={dropdownItem.href}
+                                  className={`block px-3 py-2 text-sm font-nav transition-colors duration-200 ${subActive ? 'text-yellow-400' : 'text-gray-600 hover:text-yellow-400'}`}
+                                  onClick={() => {
+                                    setIsOpen(false)
+                                    setActiveDropdown(null)
+                                  }}
+                                >
+                                  {dropdownItem.name}
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        className={`block px-3 py-2 text-base font-nav font-medium transition-colors duration-200 ${isActive ? 'text-yellow-400' : 'text-gray-700 hover:text-yellow-400'}`}
+                        onClick={() => setIsOpen(false)}
                       >
                         {item.name}
-                      </button>
-                      {activeDropdown === index && (
-                        <div className="pl-6">
-                          {item.dropdown.map((dropdownItem) => (
-                            <Link
-                              key={dropdownItem.name}
-                              href={dropdownItem.href}
-                              className="block px-3 py-2 text-sm font-nav text-gray-600 hover:text-orange-600"
-                              onClick={() => {
-                                setIsOpen(false)
-                                setActiveDropdown(null)
-                              }}
-                            >
-                              {dropdownItem.name}
-                            </Link>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    <Link
-                      href={item.href}
-                      className="block px-3 py-2 text-base font-nav font-medium text-gray-700 hover:text-orange-600"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      {item.name}
-                    </Link>
-                  )}
-                </div>
-              ))}
+                      </Link>
+                    )}
+                  </div>
+                );
+              })}
               
               {/* Informations de contact dans le menu mobile */}
               <div className="px-3 py-4 border-t border-gray-200 mt-4 font-body-secondary">

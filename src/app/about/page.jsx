@@ -13,14 +13,11 @@ const OurCompanyPage = () => {
 
   // Partners data - vous pouvez remplacer ces logos par les vrais
   const partners = [
-    { name: "Newmont", logo: "/img/1.png" },
-    { name: "Barrick", logo: "/img/2.png" },
-    { name: "AngloGold", logo: "/img/ag.png" },
-    { name: "Endeavour", logo: "/img/ag1.png" },
-    { name: "SEMAFO", logo: "/img/dep.png" },
-    { name: "Resolute", logo: "/img/devv.png" },
-    { name: "Teranga", logo: "/img/evd.png" },
-    { name: "IAMGOLD", logo: "/img/sli.png" }
+    { name: "Newmont", logo: "/img/partners/BE.png" },
+    { name: "Barrick", logo: "/img/partners/epiroc.png" },
+    { name: "AngloGold", logo: "/img/partners/total.png" },
+    { name: "Endeavour", logo: "/img/partners/Endeavour.png" },
+   
   ];
 
   return (
@@ -131,9 +128,7 @@ const OurCompanyPage = () => {
                   <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
                     Our Trusted Partners
                   </h2>
-                  <p className="text-base sm:text-lg lg:text-xl text-gray-700 max-w-3xl mx-auto">
-                    We collaborate with leading mining companies across West Africa to deliver exceptional results and sustainable solutions.
-                  </p>
+                  
                 </div>
 
                 {/* Partners Carousel */}
@@ -183,23 +178,13 @@ const OurCompanyPage = () => {
 
                 {/* Partnership Stats */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mt-8 lg:mt-12">
-                  <div className="text-center">
-                    <div className="text-3xl lg:text-4xl font-bold text-yellow-600 mb-2">15+</div>
-                    <p className="text-gray-700">Active Partnerships</p>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl lg:text-4xl font-bold text-yellow-600 mb-2">8</div>
-                    <p className="text-gray-700">Countries Served</p>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl lg:text-4xl font-bold text-yellow-600 mb-2">50+</div>
-                    <p className="text-gray-700">Successful Projects</p>
-                  </div>
+                  
+                  
+                 
                 </div>
               </div>
 
-              {/* Final Text Block */}
-              {/* Perenti Section */}
+             
             </div>
           </div>
         </div>

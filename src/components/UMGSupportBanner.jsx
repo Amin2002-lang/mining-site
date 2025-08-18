@@ -6,17 +6,20 @@ const imageData = [
   {
     src: "/img/devv.png",
     alt: "Mining Equipment 1",
-    label: "Our Service"
+    label: "Our Service",
+    link: "/services"
   },
   {
     src: "/img/devvi.png",
     alt: "Mining Equipment 2",
-    label: "Our Project"
+    label: "Our Project",
+    link: "/projects"
   },
   {
     src: "/img/hero.png",
     alt: "Mining Equipment 3",
-    label: "Ask for Quote"
+    label: "Ask for Quote",
+    link: "/contact"
   }
 ]
 
@@ -48,9 +51,12 @@ export default function UMGSupportBanner() {
               you can possibly find for all your surface mining projects,
               to rent out our machines and get great support with our experts !
             </p>
-            <button className="border border-black text-black px-4 sm:px-5 py-2 sm:py-2.5 rounded font-button font-semibold bg-transparent hover:bg-black hover:text-white transition-colors duration-200 text-sm sm:text-base">
+            <a
+              href="/about"
+              className="border border-black text-black px-4 sm:px-5 py-2 sm:py-2.5 rounded font-button font-semibold bg-transparent hover:bg-black hover:text-white transition-colors duration-200 text-sm sm:text-base inline-block text-center"
+            >
               Learn more
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -61,7 +67,11 @@ export default function UMGSupportBanner() {
       <section className="max-w-8xl xl:max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 my-8 sm:my-10 lg:my-25">
         <div className="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 sm:items-center sm:justify-items-center">
           {imageData.map((img, idx) => (
-            <a key={img.alt} href="#" className="relative w-full h-48 sm:h-56 md:h-64 lg:h-67 rounded overflow-hidden group block">
+            <a
+              key={img.alt}
+              href={img.link}
+              className="relative w-full h-48 sm:h-56 md:h-64 lg:h-67 rounded overflow-hidden group block"
+            >
               <img
                 src={img.src}
                 alt={img.alt}
