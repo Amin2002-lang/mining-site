@@ -5,7 +5,10 @@ import Link from "next/link";
 import SideMenu from "@/components/ui/SideNavMenu";
 
 const sideMenuItems = [
-  { id: "our-service", label: "Our Service", href: "/whatwedo/service" }, // fix typo
+  { id: "our-service",
+   
+    label: "Our Service", 
+    href: "/whatwedo/service" }, 
   {
     id: "drilling-service",
     label: "Drilling Service",
@@ -13,7 +16,7 @@ const sideMenuItems = [
       { id: "drilling-and-blast", label: "Drilling and Blast", href: "/whatwedo/drilling/drilling-and-blast" },
       { id: "equipment", label: "Equipment", href: "/whatwedo/drilling/equipment" },
       { id: "others", label: "Others", href: "/whatwedo/drilling/others" },
-      { id: "rules", label: "Rules", href: "/whatwedo/drilling/rules" },
+      
     ],
   },
   { id: "fleet-rental", label: "Fleet Rental", href: "/whatwedo/fleetrental" },
@@ -25,7 +28,7 @@ export default function ExplorationDrillingPage() {
       {/* HERO */}
       <div className="relative w-full h-48 sm:h-64 md:h-[420px]">
         <Image
-          src="/img/devv.png"
+          src="/img/sites.jpg"
           alt="Mining site"
           fill
           className="object-cover"
@@ -54,7 +57,7 @@ export default function ExplorationDrillingPage() {
         <div className="relative z-20 min-w-0  -mt-24">
           <div className="bg-white w-full p-3 sm:p-6 md:p-10">
             <article className="w-full break-words whitespace-normal hyphens-none">
-              <h4 className="uppercase text-xs font-bold mb-2 tracking-wide">
+              <h4 className="uppercase text-xs font-bold mb-2 tracking-wide text-yellow-500">
                 OUR SERVICES
               </h4>
               <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold leading-tight mb-4">
@@ -88,8 +91,8 @@ export default function ExplorationDrillingPage() {
                 <Link href="/perenti-company" className="block">
                   <div className="relative w-full aspect-video overflow-hidden rounded-md">
                     <Image
-                      src="/img/devv.png"
-                      alt="A Perenti Company"
+                      src="/img/sites.jpg"
+                      alt="Our realisation"
                       fill
                       className="object-cover"
                       loading="lazy"
@@ -97,13 +100,13 @@ export default function ExplorationDrillingPage() {
                     />
                   </div>
                   <span className="mt-2 inline-block font-bold text-base sm:text-lg">
-                    A Perenti Company
+                    Projects
                   </span>
                 </Link>
                 <Link href="/suppliers" className="block">
                   <div className="relative w-full aspect-video overflow-hidden rounded-md">
                     <Image
-                      src="/img/devv.png"
+                      src="/img/slide3.png"
                       alt="Suppliers"
                       fill
                       className="object-cover"

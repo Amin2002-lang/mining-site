@@ -16,10 +16,10 @@ const sideMenuItems = [
       { id: "rules", label: "Rules", href: "/whatwedo/drilling/rules" },
     ],
   },
-  { id: "fleet-rental", label: "Fleet Rental", href: "/whatwedo/fleetrental" },
+  { id: "grade-control", label: "Grade-Control", href: "/whatwedo/fleetrental" },
 ];
 
-export default function ExplorationDrillingPage() {
+export default function ExplorationGradeControlPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* HERO */}
@@ -54,29 +54,31 @@ export default function ExplorationDrillingPage() {
         <div className="relative z-20 min-w-0  -mt-24">
           <div className="bg-white w-full p-3 sm:p-6 md:p-10">
             <article className="w-full break-words whitespace-normal hyphens-none">
-              <h4 className="uppercase text-xs font-bold mb-2 tracking-wide">
-                OUR SERVICES
+              <h4 className="uppercase text-xs font-bold mb-2 tracking-wide text-yellow-500">
+                Grade-Control
               </h4>
               <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold leading-tight mb-4">
-                We are specialized in surface mining !
+                We offers great grade control services !
+
               </h1>
               <p className="text-sm sm:text-base md:text-lg font-semibold leading-relaxed text-slate-800 mb-4">
-                Unified Mining Group is trusted company that offers top-notch surface mining and
-                 exploration drilling services from Burkina Faso throughout West Africa.
-
+                At Unified Mining Group, we offer comprehensive grade control services and techniques from Burkina Faso throughout West Africa.
+                As a leading contractor with years of experience, our company has developped techniques that are critical to optimizing the efficiency and profitability of mining operations on our clients projects.
+                Our grade control approach involves precise sampling, detailed analysis, and real-time data to ensure accurate ore delineation and prevent dilution, enabling our clients to maximize the value of their resources.
 
               </p>
+              <br />
+
+              <p className="text-2xl sm:text-2xl md:text-3xl font-extrabold leading-tight">
+                GRADE CONTROL & SAMPLING
+              </p>
+              <br />
               <p className="text-sm sm:text-base leading-relaxed text-slate-700 mb-4">
-                As a leading contractor specialized in surface mining and drilling exploration, our company is committed to delivering high-quality, efficient, and safe drilling and grade control solutions and services to meet the needs of our clients in the mining industry. With years of experience and a focus on innovation, we ensure the success of your project from exploration to core extraction.
+                Through experience we developped our techniques for better efficiency espicially under West-African geological and weather conditions.
               </p>
-              <ul className="list-disc pl-5 sm:pl-6 space-y-1 text-sm sm:text-base leading-relaxed mb-4">
-                <li>Capable</li>
-                <li>Competitive</li>
-                <li>Reliable</li>
-                <li>Modern</li>
-              </ul>
+            
               <p className="text-sm sm:text-base leading-relaxed text-slate-700 mb-6">
-                We are also enthousiast to contract for other mining related services Load & Haul , Drill and Blast, Equipment Rental, Tailings Dums construction, Exploration & Grade control drilling and technical assistance throughout West Africa when given the opportunity. Unified Mining Group (UMG) welcomes the opportunity to provide a submission for the provision of the pre-split and production drilling services.
+                We use these advanced techniques, geological modeling, assaying, and on-site monitoring, to deliver reliable information that informs mining decisions and enhances recovery rates. Our commitment to accuracy and efficiency in grade control not only reduces operational risks but also ensures sustainable and responsible resource extraction..
               </p>
               <hr className="border-t-2 border-orange-500 mb-6" />
               <h2 className="uppercase font-bold text-sm mb-3">

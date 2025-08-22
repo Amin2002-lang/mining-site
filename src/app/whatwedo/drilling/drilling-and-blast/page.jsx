@@ -12,19 +12,19 @@ const sideMenuItems = [
       { id: "drilling-and-blast", label: "Drilling and Blast", href: "/whatwedo/drilling/drilling-and-blast" },
       { id: "equipment", label: "Equipment", href: "/whatwedo/drilling/equipment" },
       { id: "others", label: "Others", href: "/whatwedo/drilling/others" },
-      { id: "rules", label: "Rules", href: "/whatwedo/drilling/rules" },
+      
     ],
   },
   { id: "fleet-rental", label: "Fleet Rental", href: "/whatwedo/fleetrental" },
 ];
 
-export default function ExplorationDrillingPage() {
+export default function ExplorationDrillAndBlastPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero */}
       <div className="relative w-full h-72 md:h-96">
         <Image
-          src="/img/devv.png"
+          src="/img/evd.png"
           alt="Mining site"
           fill
           className="object-cover"
@@ -48,41 +48,37 @@ export default function ExplorationDrillingPage() {
         <div className="relative -mt-10 md:-mt-14 z-10">
           <div className="bg-white p-5 md:p-10 ">
             <article>
-              <h4 className="uppercase text-xs font-bold mb-2 tracking-wide">
-                Exploration Drilling
+              <h4 className="uppercase text-xs font-bold mb-2 tracking-wide text-yellow-500">
+               DRILL & BLAST
               </h4>
               <h1 className="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
-                Diverse exploration drilling fleet
+                We offers all types of services <br />in surface mining !
               </h1>
 
               <p className="font-semibold mb-6">
-                AMS has assembled a fleet of exploration rigs, built to our own
-                specifications, because we know what’s needed in the challenging
-                conditions of Africa.
+               At Unified Mining Group, we provides efficient and cost-effective drilling operations, 
+               prioritizing safety, environmental protection, and productivity.
               </p>
               <p className="mb-6">
-                Our exploration drilling services ensure we deliver whatever you
-                need, wherever your site is located. Every piece of our purpose‑built
-                equipment must meet certain criteria before we consider it ready for
-                drilling in Ghana and other African countries.
+                As a leading contractor specialized in surface mining and drilling exploration, 
+                our company is committed to delivering high-quality, efficient, and safe drilling and grade control solutions and services to meet the needs of our clients in the mining industry. 
+                With years of experience and a focus on innovation, we ensure the success of your project from exploration to extraction. With years of experience and a focus on innovation, 
+                we ensure the success of your project from exploration to core extraction.
               </p>
 
-              <ul className="list-disc pl-6 mb-6 space-y-1">
-                <li>Capable</li>
-                <li>Competitive</li>
-                <li>Reliable</li>
-                <li>Modern</li>
-              </ul>
+             <p className="mb-8">
+              By carefully selecting optimal operating conditions and equipments, we ensure minimal costs in reaching target depths without compromising personnel safety or the quality of geological data. Our commitment to environmental stewardship guides every phase of our work, while advanced technologies enable us to deliver valuable insights on subsurface formations. Ultimately, we aim to maximize productivity and contribute to the sustainable development of Burkina Faso's mining industry.
 
-              <p className="mb-8">
-                Our trained drilling experts work with a fleet covering all bases
-                when it comes to exploration drilling in Africa. It includes DRA
-                1200 and KL 900 multipurpose machines, Schramm, KL 150 and our DRA
-                160 equivalent. We also have DRA 800 diamond drills and big air with
-                boosters for those looking at deeper and dryer RC holes. If you’re an
-                explorer looking for modern drilling service with experience in
-                Africa, speak to us first.
-              </p>
+             </p>
+
+             
+
+              <ul className="list-disc pl-5 space-y-1 uppercase font-bold text-sm mb-6">
+                <li>We provide a range of processing and refining services to help you extract the maximum value from your mineral resources</li>
+                <li>UMG can also manage the entire logistics chain, ensuring that your project's materials and products reach their destinations on time and within budget.</li>
+               
+
+                 </ul>
 
               <hr className="border-t-2 border-orange-500 mb-6" />
 
@@ -92,7 +88,7 @@ export default function ExplorationDrillingPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <Link href="/perenti-company" className="relative block group">
                   <Image
-                    src="/img/evd.png"
+                    src="/img/devvi.png"
                     alt="A Perenti Company"
                     width={600}
                     height={300}

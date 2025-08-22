@@ -12,22 +12,22 @@ const sideMenuItems = [
       { id: "drilling-and-blast", label: "Drilling and Blast", href: "/whatwedo/drilling/drilling-and-blast" },
       { id: "equipment", label: "Equipment", href: "/whatwedo/drilling/equipment" },
       { id: "others", label: "Others", href: "/whatwedo/drilling/others" },
-      { id: "rules", label: "Rules", href: "/whatwedo/drilling/rules" },
+     
     ],
   },
   { id: "fleet-rental", label: "Fleet Rental", href: "/whatwedo/fleetrental" },
 ];
 
-export default function ExplorationDrillingPage() {
+export default function ExplorationDrillingEquipmentPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero */}
       <div className="relative w-full h-72 md:h-96">
         <Image
-          src="/img/devv.png"
+          src="/img/evd.png"
           alt="Mining site"
           fill
-          className="object-cover"
+          className="object-cover "
           priority
         />
       </div>
@@ -48,40 +48,25 @@ export default function ExplorationDrillingPage() {
         <div className="relative -mt-10 md:-mt-14 z-10">
           <div className="bg-white p-5 md:p-10 ">
             <article>
-              <h4 className="uppercase text-xs font-bold mb-2 tracking-wide">
-                Exploration Drilling
+              <h4 className="uppercase text-xs font-bold mb-2 tracking-wide text-yellow-500">
+                EQUIPMENT RENTAL
               </h4>
               <h1 className="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
-                Diverse exploration drilling fleet
+                We rent equipments for all your mining related projects !
               </h1>
 
-              <p className="font-semibold mb-6">
-                AMS has assembled a fleet of exploration rigs, built to our own
-                specifications, because we know what’s needed in the challenging
-                conditions of Africa.
+              <p className="mb-6 font-semibold">
+                AUnified Mining Group, through its partnership with major equipments providers also provide a comprehensive fleet of rental machinery for all surface mining operations.
+               Our diverse range of equipment includes everything from excavators, bulldozers, and wheel loaders to dump trucks, graders, and drilling rigs, all designed to meet the demanding needs of the mining industry.
               </p>
               <p className="mb-6">
-                Our exploration drilling services ensure we deliver whatever you
-                need, wherever your site is located. Every piece of our purpose‑built
-                equipment must meet certain criteria before we consider it ready for
-                drilling in Ghana and other African countries.
+                Unified Mining Group has developped partnership with equipments providers ensuring that every piece of machinery in our rental fleet is maintained to the highest standards of safety and performance, providing reliability and efficiency on site.
               </p>
 
-              <ul className="list-disc pl-6 mb-6 space-y-1">
-                <li>Capable</li>
-                <li>Competitive</li>
-                <li>Reliable</li>
-                <li>Modern</li>
-              </ul>
+            
 
               <p className="mb-8">
-                Our trained drilling experts work with a fleet covering all bases
-                when it comes to exploration drilling in Africa. It includes DRA
-                1200 and KL 900 multipurpose machines, Schramm, KL 150 and our DRA
-                160 equivalent. We also have DRA 800 diamond drills and big air with
-                boosters for those looking at deeper and dryer RC holes. If you’re an
-                explorer looking for modern drilling service with experience in
-                Africa, speak to us first.
+               Whether for short-term projects or long-term operations, our flexible rental solutions help mines reduce capital expenditures while accessing the latest technology and equipment to maximize productivity and minimize downtime.
               </p>
 
               <hr className="border-t-2 border-orange-500 mb-6" />

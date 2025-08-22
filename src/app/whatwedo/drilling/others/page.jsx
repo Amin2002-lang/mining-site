@@ -12,14 +12,14 @@ const sideMenuItems = [
     children: [
       { id: "drilling-and-blast", label: "Drilling and Blast", href: "/whatwedo/drilling/drilling-and-blast" },
       { id: "equipment", label: "Equipment", href: "/whatwedo/drilling/equipment" },
-      { id: "others", label: "Others", href: "/whatwedo/drilling/others" },
-      { id: "rules", label: "Rules", href: "/whatwedo/drilling/rules" },
+      { id: "others", label: "Others", href: "/whatwedo//drilling/others" },
+     
     ],
   },
   { id: "fleet-rental", label: "Fleet Rental", href: "/whatwedo/fleetrental" },
 ];
 
-export default function ExplorationDrillingPage() {
+export default function ExplorationOthersPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* HERO */}
@@ -54,7 +54,7 @@ export default function ExplorationDrillingPage() {
         <div className="relative z-20 min-w-0  -mt-24">
           <div className="bg-white w-full p-3 sm:p-6 md:p-10">
             <article className="w-full break-words whitespace-normal hyphens-none">
-              <h4 className="uppercase text-xs font-bold mb-2 tracking-wide">
+              <h4 className="uppercase text-xs font-bold mb-2 tracking-wide text-yellow-500">
                 OTHERS
               </h4>
               <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold leading-tight mb-4">

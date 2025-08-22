@@ -27,15 +27,15 @@ const Navbar = () => {
         { name: 'Our Service', href: '/whatwedo/sercice' },
         {
           name: 'Drilling Service',
-          href: '/drilling-service',
+          href: '',
           subDropdown: [
             { name: 'Drilling and Blast', href: '/whatwedo/drilling/drilling-and-blast' },
             { name: 'Equipment', href: '/whatwedo/drilling/equipment' },
             { name: 'Others', href: '/whatwedo/drilling/others' },
-            { name: 'Rules', href: '/whatwedo/drilling/rules' },
+           
           ],
         },
-        { name: 'Fleet Rental', href: '/whatwedo/fleetrental', images: ['/img/sites.jpg'] },
+        { name: 'GRADE CONTROL', href: '/whatwedo/fleetrental', images: ['/img/sites.jpg'] },
       ],
     },
     {
