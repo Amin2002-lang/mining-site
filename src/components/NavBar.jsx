@@ -6,11 +6,10 @@ import { usePathname } from 'next/navigation'
 import { ChevronDown, Menu, X, Phone, Mail, Search } from 'lucide-react'
 
 const Navbar = () => {
-
   const [isOpen, setIsOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState(null)
   const [showSearch, setShowSearch] = useState(false)
-  const pathname = usePathname();
+  const pathname = usePathname()
 
   const navigationItems = [
     {
@@ -21,21 +20,19 @@ const Navbar = () => {
         { name: 'Our team', href: '/about/team', images: ['/img/sites.jpg'] },
         { name: 'Our policy', href: '/about/policies' },
         { name: 'Our goal', href: '/about/goal' },
-      ]
+      ],
     },
     {
       name: 'What We Do',
-      
       dropdown: [
-        { name: 'Our Service', href: '/whatwedo/sercice' },
+        { name: 'Our Service', href: '/whatwedo/service' }, // fix typo
         {
           name: 'Drilling Service',
-          href: '',
+          href: '', 
           subDropdown: [
             { name: 'Drilling and Blast', href: '/whatwedo/drilling/drilling-and-blast' },
             { name: 'Equipment', href: '/whatwedo/drilling/equipment' },
             { name: 'Others', href: '/whatwedo/drilling/others' },
-           
           ],
         },
         { name: 'GRADE CONTROL', href: '/whatwedo/fleetrental', images: ['/img/sites.jpg'] },
@@ -54,7 +51,7 @@ const Navbar = () => {
       name: 'Our Partners',
       href: '/partners',
     },
-  ];
+  ]
 
   const handleDropdown = (index) => {
     setActiveDropdown(activeDropdown === index ? null : index)
@@ -70,7 +67,7 @@ const Navbar = () => {
                 <img
                   src="/img/log.png"
                   alt="UMG Logo"
-                  className=" px-auto h-15 w-auto mr-2 lg:ml-0 ml-[-12px]"
+                  className="px-auto h-16 w-auto mr-2 lg:ml-0 ml-[-12px]" // h-16 au lieu de h-15
                 />
               </Link>
             </div>
@@ -87,17 +84,21 @@ const Navbar = () => {
                           className="flex items-center px-3 py-2 text-lg font-nav font-bold text-gray-700"
                         >
                           {item.name}
-                          <ChevronDown className={`ml-1 w-4 h-4 transition-transform duration-200 ${activeDropdown === index ? 'rotate-180' : ''}`} />
+                          <ChevronDown
+                            className={`ml-1 w-4 h-4 transition-transform duration-200 ${
+                              activeDropdown === index ? 'rotate-180' : ''
+                            }`}
+                          />
                         </button>
 
                         {activeDropdown === index && (
                           <div className="fixed left-0 top-[96px] w-screen bg-white shadow-lg z-50">
-                            <div className="border-t-4 border-blue-900"></div>
+                            <div className="border-t-4 border-blue-900" />
                             <div className="flex py-4 px-4 gap-6 max-w-7xl mx-auto">
                               {item.dropdown.map((dropdownItem) => (
                                 <div key={dropdownItem.name} className="flex-1">
                                   <Link
-                                    href={dropdownItem.href}
+                                    href={dropdownItem.href || '#'}
                                     className="block text-sm font-nav font-bold text-gray-700 hover:bg-orange-50 hover:text-orange-600 mb-2 text-center"
                                     onClick={() => setActiveDropdown(null)}
                                   >
@@ -127,18 +128,18 @@ const Navbar = () => {
                                         Unified Mining Group is a trusted contractor for surface mining and exploration drilling in Burkina Faso and West Africa.
                                       </div>
                                     ) : (
-                                      dropdownItem.images && dropdownItem.images.map((imgSrc, i) => (
+                                      dropdownItem.images?.map((imgSrc, i) => (
                                         <img
                                           key={i}
                                           src={imgSrc}
                                           alt={`${dropdownItem.name} image ${i + 1}`}
-                                          className="w-44 h-22 object-cover rounded"
+                                          className="w-44 h-[88px] object-cover rounded" // h-22 => h-[88px]
                                         />
                                       ))
                                     )}
                                   </div>
-                                );
-                              })}
+                                </div>
+                              ))}
                             </div>
                           </div>
                         )}
@@ -146,14 +147,15 @@ const Navbar = () => {
                     ) : (
                       <Link
                         href={item.href}
-                        className={`px-3 py-2 text-lg font-nav font-bold transition-colors duration-200 ${isActive ? 'text-yellow-400' : 'text-gray-700 hover:text-yellow-400'}`}
+                        className={`px-3 py-2 text-lg font-nav font-bold transition-colors duration-200 ${
+                          pathname === item.href ? 'text-yellow-400' : 'text-gray-700 hover:text-yellow-400'
+                        }`}
                       >
                         {item.name}
                       </Link>
                     )}
                   </div>
-                    
-                  
+                ))}
               </div>
             </div>
 
@@ -203,27 +205,32 @@ const Navbar = () => {
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
               {navigationItems.map((item, index) => {
                 const isActive = item.dropdown
-                  ? item.dropdown.some((sub) => pathname.startsWith(sub.href))
-                  : pathname === item.href;
+                  ? item.dropdown.some((sub) => sub.href && pathname.startsWith(sub.href))
+                  : pathname === item.href
                 return (
                   <div key={item.name}>
                     {item.dropdown ? (
                       <div>
                         <button
                           onClick={() => handleDropdown(index)}
-                          className={`flex items-center justify-between w-full px-3 py-2 text-base font-nav font-medium transition-colors duration-200 ${isActive ? 'text-yellow-400' : 'text-gray-700 hover:text-yellow-400'}`}
+                          className={`flex items-center justify-between w-full px-3 py-2 text-base font-nav font-medium transition-colors duration-200 ${
+                            isActive ? 'text-yellow-400' : 'text-gray-700 hover:text-yellow-400'
+                          }`}
                         >
                           {item.name}
                         </button>
                         {activeDropdown === index && (
                           <div className="pl-6">
                             {item.dropdown.map((dropdownItem) => {
-                              const subActive = pathname.startsWith(dropdownItem.href);
+                              const subActive =
+                                dropdownItem.href && pathname.startsWith(dropdownItem.href)
                               return (
                                 <Link
                                   key={dropdownItem.name}
-                                  href={dropdownItem.href}
-                                  className={`block px-3 py-2 text-sm font-nav transition-colors duration-200 ${subActive ? 'text-yellow-400' : 'text-gray-600 hover:text-yellow-400'}`}
+                                  href={dropdownItem.href || '#'}
+                                  className={`block px-3 py-2 text-sm font-nav transition-colors duration-200 ${
+                                    subActive ? 'text-yellow-400' : 'text-gray-600 hover:text-yellow-400'
+                                  }`}
                                   onClick={() => {
                                     setIsOpen(false)
                                     setActiveDropdown(null)
@@ -231,7 +238,7 @@ const Navbar = () => {
                                 >
                                   {dropdownItem.name}
                                 </Link>
-                              );
+                              )
                             })}
                           </div>
                         )}
@@ -239,16 +246,18 @@ const Navbar = () => {
                     ) : (
                       <Link
                         href={item.href}
-                        className={`block px-3 py-2 text-base font-nav font-medium transition-colors duration-200 ${isActive ? 'text-yellow-400' : 'text-gray-700 hover:text-yellow-400'}`}
+                        className={`block px-3 py-2 text-base font-nav font-medium transition-colors duration-200 ${
+                          isActive ? 'text-yellow-400' : 'text-gray-700 hover:text-yellow-400'
+                        }`}
                         onClick={() => setIsOpen(false)}
                       >
                         {item.name}
                       </Link>
                     )}
                   </div>
-                );
+                )
               })}
-              
+
               {/* Informations de contact dans le menu mobile */}
               <div className="px-3 py-4 border-t border-gray-200 mt-4 font-body-secondary">
                 <div className="flex items-center space-x-2 text-sm text-gray-600 mb-2">
