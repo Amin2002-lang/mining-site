@@ -1,9 +1,10 @@
 // jsconfig.json (à la racine)
 {
   "compilerOptions": {
-    "baseUrl": ".",               // important
+    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]            // alias vers src
+      "@/*": ["src/*"],
+      "@/lib/*": ["src/lib/*"]
     }
   }
 }

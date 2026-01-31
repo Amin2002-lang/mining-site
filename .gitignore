@@ -43,3 +43,5 @@ next-env.d.ts
 
 # ⚙️ Tailwind cache (si activé un jour)
 .tailwind-cache/
+
+/src/generated/prisma

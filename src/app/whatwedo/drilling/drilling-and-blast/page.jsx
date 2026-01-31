@@ -1,127 +1,130 @@
-// src/app/whatwedo/sercice/page.jsx
-import Image from "next/image";
-import SideMenu from "@/components/ui/SideNavMenu";
-import Link from "next/link";
+"use client";
 
-const sideMenuItems = [
-  { id: "our-service", label: "Our Service", href: "/whatwedo/sercice" },
-  {
-    id: "drilling-service",
-    label: "Drilling Service",
-    children: [
-      { id: "drilling-and-blast", label: "Drilling and Blast", href: "/whatwedo/drilling/drilling-and-blast" },
-      { id: "equipment", label: "Equipment", href: "/whatwedo/drilling/equipment" },
-      { id: "others", label: "Others", href: "/whatwedo/drilling/others" },
-      
-    ],
-  },
-  { id: "fleet-rental", label: "Fleet Rental", href: "/whatwedo/fleetrental" },
-];
+import { motion } from 'framer-motion';
+import PageHero from '../../../../components/PageHero';
+import ServicesNav from '../../../../components/ServicesNav';
 
-export default function ExplorationDrillAndBlastPage() {
+
+export default function DrillingAndBlastPage() {
+  const services = [
+    {
+      title: "Blast Hole Drilling",
+      description: "High-precision blast hole drilling for optimal fragmentation and efficient ore extraction.",
+      features: [
+        "Rotary Blast Hole Drilling",
+        "Down-the-Hole (DTH) Drilling",
+        "Hole Diameter: 89mm to 311mm",
+        "Depth Capacity: up to 50m",
+        "GPS-guided Drill Pattern",
+        "Real-time Quality Monitoring"
+      ]
+    },
+    {
+      title: "Blasting Services",
+      description: "Professional blasting operations designed for maximum efficiency and safety.",
+      features: [
+        "Blast Design & Engineering",
+        "Explosive Loading & Charging",
+        "Electronic Detonation Systems",
+        "Vibration & Air Blast Monitoring",
+        "Fragmentation Analysis",
+        "Environmental Compliance"
+      ]
+    },
+    {
+      title: "Technical Support",
+      description: "Comprehensive technical services to optimize your drilling and blasting operations.",
+      features: [
+        "Drill Pattern Optimization",
+        "Blast Modeling & Simulation",
+        "Fragmentation Studies",
+        "Cost-Benefit Analysis",
+        "Training & Capacity Building",
+        "Safety Audits & Compliance"
+      ]
+    }
+  ];
+
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero */}
-      <div className="relative w-full h-72 md:h-96">
-        <Image
-          src="/img/evd.png"
-          alt="Mining site"
-          fill
-          className="object-cover"
-          priority
-        />
-      </div>
+      <PageHero
+        title="Drilling & Blast"
+        subtitle="Precision Operations"
+        image="/img/grt.jpg"
+      />
 
-      {/* 3 colonnes : 170px | carte | 170px */}
-      <div className="grid grid-cols-[16px_minmax(0,1fr)_16px] md:grid-cols-[170px_minmax(0,1fr)_170px] gap-0">
-        
-        {/* MENU : sticky sur desktop */}
-        <aside className="hidden md:block sticky top-20 self-start pt-6 md:pt-12">
-          <SideMenu
-            title=""
-            items={sideMenuItems}
-            className="w-[170px] text-sm leading-tight break-words"
-          />
-        </aside>
+      <section className="py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl font-bold text-slate-900 mb-6">
+              Integrated Drilling & Blasting Solutions
+            </h2>
+            <p className="text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
+              Our drilling and blasting services combine advanced technology with experienced personnel to deliver
+              optimal fragmentation, improved productivity, and enhanced safety across all mining operations.
+            </p>
+          </motion.div>
 
-        {/* CARTE qui chevauche l'image */}
-        <div className="relative -mt-10 md:-mt-14 z-10">
-          <div className="bg-white p-5 md:p-10 ">
-            <article>
-              <h4 className="uppercase text-xs font-bold mb-2 tracking-wide text-yellow-500">
-               DRILL & BLAST
-              </h4>
-              <h1 className="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
-                We offers all types of services <br />in surface mining !
-              </h1>
-
-              <p className="font-semibold mb-6">
-               At Unified Mining Group, we provides efficient and cost-effective drilling operations, 
-               prioritizing safety, environmental protection, and productivity.
-              </p>
-              <p className="mb-6">
-                As a leading contractor specialized in surface mining and drilling exploration, 
-                our company is committed to delivering high-quality, efficient, and safe drilling and grade control solutions and services to meet the needs of our clients in the mining industry. 
-                With years of experience and a focus on innovation, we ensure the success of your project from exploration to extraction. With years of experience and a focus on innovation, 
-                we ensure the success of your project from exploration to core extraction.
-              </p>
-
-             <p className="mb-8">
-              By carefully selecting optimal operating conditions and equipments, we ensure minimal costs in reaching target depths without compromising personnel safety or the quality of geological data. Our commitment to environmental stewardship guides every phase of our work, while advanced technologies enable us to deliver valuable insights on subsurface formations. Ultimately, we aim to maximize productivity and contribute to the sustainable development of Burkina Faso's mining industry.
-
-             </p>
-
-             
-
-              <ul className="list-disc pl-5 space-y-1 uppercase font-bold text-sm mb-6">
-                <li>We provide a range of processing and refining services to help you extract the maximum value from your mineral resources</li>
-                <li>UMG can also manage the entire logistics chain, ensuring that your project's materials and products reach their destinations on time and within budget.</li>
-               
-
-                 </ul>
-
-              <hr className="border-t-2 border-orange-500 mb-6" />
-
-              <h2 className="uppercase font-bold mb-4 text-sm">
-                You might also be interested in
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Link href="/perenti-company" className="relative block group">
-                  <Image
-                    src="/img/devvi.png"
-                    alt="A Perenti Company"
-                    width={600}
-                    height={300}
-                    className="object-cover w-full h-48"
-                  />
-                  <span className="absolute bottom-2 left-2 text-white font-bold text-lg">
-                    A Perenti Company
-                  </span>
-                </Link>
-
-                <Link href="/suppliers" className="relative block group">
-                  <Image
-                    src="/img/evd.png"
-                    alt="Suppliers"
-                    width={600}
-                    height={300}
-                    className="object-cover w-full h-48"
-                  />
-                  <span className="absolute bottom-2 left-2 text-white font-bold text-lg">
-                    Suppliers
-                  </span>
-                </Link>
-              </div>
-            </article>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+            {services.map((service, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1 }}
+                className="bg-slate-50 p-8 rounded-lg"
+              >
+                <h3 className="text-2xl font-bold text-slate-900 mb-4">{service.title}</h3>
+                <p className="text-slate-600 mb-6 leading-relaxed">{service.description}</p>
+                <ul className="space-y-2">
+                  {service.features.map((feature, i) => (
+                    <li key={i} className="flex items-start gap-3">
+                      <div className="w-2 h-2 bg-amber-500 rounded-full mt-2"></div>
+                      <span className="text-slate-700">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
           </div>
 
-          {/* espace sous la carte */}
-          <div className="h-8 md:h-12" />
+          {/* Process Section */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="bg-slate-900 p-10 rounded-lg text-white"
+          >
+            <h3 className="text-3xl font-bold mb-6">Our Process</h3>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+              {[
+                { step: "01", title: "Site Assessment", desc: "Geological and geotechnical evaluation" },
+                { step: "02", title: "Design", desc: "Optimal drill pattern and blast design" },
+                { step: "03", title: "Execution", desc: "Precision drilling and controlled blasting" },
+                { step: "04", title: "Analysis", desc: "Performance monitoring and optimization" }
+              ].map((item, idx) => (
+                <div key={idx} className="text-center">
+                  <div className="text-4xl font-black text-amber-500 mb-3">{item.step}</div>
+                  <h4 className="text-lg font-bold mb-2">{item.title}</h4>
+                  <p className="text-slate-300 text-sm">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </div>
+      </section>
 
-        {/* Colonne droite vide (marge miroir) */}
-        <div aria-hidden="true" />
-      </div>
+      <ServicesNav
+        prev={{ label: "Drilling Overview", link: "/whatwedo/drilling" }}
+        next={{ label: "Equipment Fleet", link: "/whatwedo/drilling/equipment" }}
+        parent={{ label: "All Services", link: "/whatwedo/service" }}
+      />
     </div>
   );
 }

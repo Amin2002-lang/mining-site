@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from 'react';
-
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle, AlertCircle, Building, Users, Shield, Zap } from 'lucide-react';
 
 const ContactUsPage = () => {
-  // const [activeMenuItem, setActiveMenuItem] = useState('contact-us');
   const [contactForm, setContactForm] = useState({
     name: '',
     email: '',
@@ -34,7 +33,6 @@ const ContactUsPage = () => {
       [name]: value
     }));
     
-    // Clear error when user starts typing
     if (errors[name]) {
       setErrors(prev => ({
         ...prev,
@@ -50,7 +48,6 @@ const ContactUsPage = () => {
     if (!contactForm.email.trim()) newErrors.email = 'Email is required';
     if (!contactForm.message.trim()) newErrors.message = 'Message is required';
     
-    // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (contactForm.email && !emailRegex.test(contactForm.email)) {
       newErrors.email = 'Please enter a valid email address';
@@ -64,29 +61,33 @@ const ContactUsPage = () => {
     if (!validateContactForm()) {
       return;
     }
-    
+
     setIsSubmitting(true);
-    
+
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      // Handle success
-      alert('Message sent successfully! We will get back to you soon.');
-      
-      // Reset form
-      setContactForm({
-        name: '',
-        email: '',
-        phone: '',
-        company: '',
-        subject: '',
-        message: '',
-        contactReason: ''
+      const response = await fetch("/api/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(contactForm),
       });
-      
+
+      if (response.ok) {
+        alert("Message sent successfully! We will get back to you soon.");
+        setContactForm({
+          name: "",
+          email: "",
+          phone: "",
+          company: "",
+          subject: "",
+          message: "",
+          contactReason: "",
+        });
+      } else {
+        const errorData = await response.json();
+        alert(`Failed to send message: ${errorData.error || "Unknown error"}`);
+      }
     } catch (error) {
-      alert('There was an error sending your message. Please try again.');
+      alert("There was an error sending your message. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -94,317 +95,303 @@ const ContactUsPage = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <div className="relative h-[50vh] sm:h-[60vh] lg:h-[70vh] w-full overflow-hidden flex items-center justify-center">
+      {/* Hero Section with Image */}
+      <div className="relative h-[60vh] lg:h-[70vh] w-full overflow-hidden">
         <img 
           src="/img/dep.png" 
-          alt="Our Company" 
+          alt="Contact Us" 
           className="absolute inset-0 w-full h-full object-cover"
         />
-      </div>
-
-      {/* Main Content */}
-      <div className="flex justify-center items-center w-full px-4 py-6 sm:py-10 lg:py-24 mt-[-1rem] lg:mt-[-2rem] z-[20]">
-        <div className="w-full max-w-5xl mt-[-3rem] lg:mt-[-6rem] z-[20]">
-          <div className="bg-white rounded-lg ">
-            <div className="p-6 sm:p-8 lg:p-12">
-              <div className="mb-12">
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-                  Get In Touch
-                </h2>
-                <p className="text-base sm:text-lg text-gray-700">
-                  Ready to start your next mining project? Our team is here to help you every step of the way.
-                </p>
-              </div>
-
-                {/* Contact Cards Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-                  {/* Head Office */}
-                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
-                    <div className="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0H5m14 0v.01M5 21v.01" />
-                      </svg>
-                    </div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">Head Office</h3>
-                    <p className="text-sm text-gray-600">
-                      Ouagadougou, Burkina Faso<br />
-                      Secteur 30, Rue 15.125<br />
-                      01 BP 1234 Ouagadougou 01
-                    </p>
-                  </div>
-
-                  {/* Phone */}
-                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
-                    <div className="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                      </svg>
-                    </div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">Phone</h3>
-                    <p className="text-sm text-gray-600">
-                      +226 55 99 00 00<br />
-            
-                      Available 24/7
-                    </p>
-                  </div>
-
-                  {/* Email */}
-                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
-                    <div className="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                      </svg>
-                    </div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">Email</h3>
-                    <p className="text-sm text-gray-600">
-                      info@umg.bf<br />
-                      Response within 24h
-                    </p>
-                  </div>
-
-                  {/* Working Hours */}
-                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
-                    <div className="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    </div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">Working Hours</h3>
-                    <p className="text-sm text-gray-600">
-                      Mon - Fri: 8:00 - 18:00<br />
-                      Saturday: 8:00 - 12:00<br />
-                      Emergency: 24/7
-                    </p>
-                  </div>
-                </div>
-
-                {/* Contact Form Section */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                  
-                  {/* Contact Form */}
-                  <div>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-6">Send us a Message</h3>
-                    <div className="space-y-6">
-                      
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-2">
-                            Full Name *
-                          </label>
-                          <input
-                            type="text"
-                            name="name"
-                            value={contactForm.name}
-                            onChange={handleInputChange}
-                            className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent ${errors.name ? 'border-red-500' : 'border-gray-300'}`}
-                            placeholder="Your full name"
-                          />
-                          {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
-                        </div>
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-2">
-                            Email Address *
-                          </label>
-                          <input
-                            type="email"
-                            name="email"
-                            value={contactForm.email}
-                            onChange={handleInputChange}
-                            className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent ${errors.email ? 'border-red-500' : 'border-gray-300'}`}
-                            placeholder="your@email.com"
-                          />
-                          {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-2">
-                            Phone Number
-                          </label>
-                          <input
-                            type="tel"
-                            name="phone"
-                            value={contactForm.phone}
-                            onChange={handleInputChange}
-                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
-                            placeholder="+226 XX XX XX XX"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-2">
-                            Company
-                          </label>
-                          <input
-                            type="text"
-                            name="company"
-                            value={contactForm.company}
-                            onChange={handleInputChange}
-                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
-                            placeholder="Your company name"
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Reason for Contact
-                        </label>
-                        <select
-                          name="contactReason"
-                          value={contactForm.contactReason}
-                          onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
-                        >
-                          <option value="">Select a reason</option>
-                          {contactReasons.map((reason) => (
-                            <option key={reason} value={reason.toLowerCase().replace(/\s+/g, '-')}>
-                              {reason}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Subject
-                        </label>
-                        <input
-                          type="text"
-                          name="subject"
-                          value={contactForm.subject}
-                          onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
-                          placeholder="Brief subject of your message"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Message *
-                        </label>
-                        <textarea
-                          name="message"
-                          value={contactForm.message}
-                          onChange={handleInputChange}
-                          rows="5"
-                          className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent ${errors.message ? 'border-red-500' : 'border-gray-300'}`}
-                          placeholder="Please provide details about your inquiry..."
-                        />
-                        {errors.message && <p className="text-red-500 text-sm mt-1">{errors.message}</p>}
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={handleContactSubmit}
-                        disabled={isSubmitting}
-                        className={`w-full py-4 px-6 rounded-lg font-semibold text-lg transition-colors ${
-                          isSubmitting
-                            ? 'bg-gray-400 cursor-not-allowed'
-                            : 'bg-yellow-400 hover:bg-yellow-500 text-gray-900'
-                        }`}
-                      >
-                        {isSubmitting ? 'Sending...' : 'Send Message'}
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Additional Information */}
-                  <div>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-6">Why Choose UMG?</h3>
-                    <div className="space-y-6">
-                      
-                      <div className="flex items-start">
-                        <div className="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center mr-4 mt-1">
-                          <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                          </svg>
-                        </div>
-                        <div>
-                          <h4 className="text-lg font-semibold text-gray-900 mb-2">Expert Team</h4>
-                          <p className="text-gray-700">Our experienced professionals bring decades of mining expertise to every project.</p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start">
-                        <div className="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center mr-4 mt-1">
-                          <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                          </svg>
-                        </div>
-                        <div>
-                          <h4 className="text-lg font-semibold text-gray-900 mb-2">Modern Equipment</h4>
-                          <p className="text-gray-700">State-of-the-art machinery and technology ensure efficient and safe operations.</p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start">
-                        <div className="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center mr-4 mt-1">
-                          <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                          </svg>
-                        </div>
-                        <div>
-                          <h4 className="text-lg font-semibold text-gray-900 mb-2">Regional Coverage</h4>
-                          <p className="text-gray-700">Comprehensive mining services across West Africa with local expertise.</p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start">
-                        <div className="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center mr-4 mt-1">
-                          <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                          </svg>
-                        </div>
-                        <div>
-                          <h4 className="text-lg font-semibold text-gray-900 mb-2">Safety First</h4>
-                          <p className="text-gray-700">Committed to the highest safety standards and environmental protection.</p>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Emergency Contact */}
-                    <div className="bg-red-50 border border-red-200 rounded-lg p-6 mt-8">
-                      <h4 className="text-lg font-semibold text-red-800 mb-2 flex items-center">
-                        <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-                        </svg>
-                        Emergency Contact
-                      </h4>
-                      <p className="text-red-700 text-sm">
-                        For urgent mining emergencies or safety concerns, call our 24/7 emergency line:
-                      </p>
-                      <p className="text-red-800 font-semibold text-lg mt-1">
-                        +226 70 XX XX XX
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Map Section */}
-                <div className="mt-12">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-6">Find Us</h3>
-                  <div className="bg-gray-100 rounded-lg overflow-hidden h-64 sm:h-80 lg:h-96 flex items-center justify-center">
-                    <iframe
-                      title="Google Map - Ouagadougou, Burkina Faso"
-                      src="https://www.google.com/maps?q=Ouagadougou,+Burkina+Faso&output=embed"
-                      width="100%"
-                      height="100%"
-                      style={{ border: 0 }}
-                      allowFullScreen=""
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      className="w-full h-full"
-                    ></iframe>
-                  </div>
-                </div>
-              </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-white"></div>
+        
+        {/* Hero Content */}
+        <div className="relative h-full flex items-center justify-center text-center px-4">
+          <div className="max-w-4xl">
+            <div className="inline-flex items-center gap-2 bg-yellow-500/90 backdrop-blur-sm px-6 py-3 rounded-full mb-6 shadow-xl">
+              <Mail className="text-white" size={20} />
+              <span className="text-white font-semibold">Let's Connect</span>
             </div>
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black mb-6 text-white drop-shadow-2xl">
+              Get In Touch
+            </h1>
+            <p className="text-xl sm:text-2xl text-white max-w-3xl mx-auto drop-shadow-lg">
+              Ready to start your next mining project? Our team is here to help you every step of the way.
+            </p>
           </div>
         </div>
       </div>
-    
+
+      {/* Contact Cards - Overlapping Hero */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative z-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+          {[
+            {
+              icon: Building,
+              title: "Head Office",
+              content: ["Ouagadougou, Burkina Faso", "Secteur 30, Rue 15.125", "01 BP 1234 Ouagadougou 01"],
+            },
+            {
+              icon: Phone,
+              title: "Phone",
+              content: ["+226 55 99 00 00", "Available 24/7"],
+            },
+            {
+              icon: Mail,
+              title: "Email",
+              content: ["info@umg.bf", "Response within 24h"],
+            },
+            {
+              icon: Clock,
+              title: "Working Hours",
+              content: ["Mon - Fri: 8:00 - 18:00", "Saturday: 8:00 - 12:00", "Emergency: 24/7"],
+            }
+          ].map((card, idx) => {
+            const Icon = card.icon;
+            return (
+              <div key={idx} className="group bg-white rounded-2xl p-6 border-2 border-gray-100 hover:border-yellow-400 transition-all duration-300 hover:-translate-y-2 shadow-xl hover:shadow-2xl">
+                <div className="w-14 h-14 bg-gradient-to-br from-yellow-400 to-amber-500 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg">
+                  <Icon size={28} className="text-white" />
+                </div>
+                <h3 className="text-lg font-bold text-gray-900 mb-3">{card.title}</h3>
+                <div className="space-y-1">
+                  {card.content.map((line, i) => (
+                    <p key={i} className="text-sm text-gray-600">{line}</p>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Main Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 pb-20">
+          {/* Contact Form */}
+          <div className="bg-white rounded-3xl p-8 lg:p-10 border-2 border-gray-100 shadow-xl">
+            <h3 className="text-3xl font-black mb-2 text-gray-900">
+              Send us a Message
+            </h3>
+            <p className="text-gray-600 mb-8">Fill out the form and we'll be in touch soon</p>
+            
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Full Name *
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    value={contactForm.name}
+                    onChange={handleInputChange}
+                    className={`w-full px-4 py-3 bg-gray-50 border-2 rounded-xl text-gray-900 focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all ${
+                      errors.name ? 'border-red-500' : 'border-gray-200'
+                    }`}
+                    placeholder="John Doe"
+                  />
+                  {errors.name && <p className="text-red-500 text-sm mt-1 flex items-center gap-1"><AlertCircle size={14} />{errors.name}</p>}
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Email Address *
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={contactForm.email}
+                    onChange={handleInputChange}
+                    className={`w-full px-4 py-3 bg-gray-50 border-2 rounded-xl text-gray-900 focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all ${
+                      errors.email ? 'border-red-500' : 'border-gray-200'
+                    }`}
+                    placeholder="john@example.com"
+                  />
+                  {errors.email && <p className="text-red-500 text-sm mt-1 flex items-center gap-1"><AlertCircle size={14} />{errors.email}</p>}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    value={contactForm.phone}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-900 focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all"
+                    placeholder="+226 XX XX XX XX"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Company
+                  </label>
+                  <input
+                    type="text"
+                    name="company"
+                    value={contactForm.company}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-900 focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all"
+                    placeholder="Your Company"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  Reason for Contact
+                </label>
+                <select
+                  name="contactReason"
+                  value={contactForm.contactReason}
+                  onChange={handleInputChange}
+                  className="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-900 focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all"
+                >
+                  <option value="">Select a reason</option>
+                  {contactReasons.map((reason) => (
+                    <option key={reason} value={reason.toLowerCase().replace(/\s+/g, '-')}>
+                      {reason}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  Subject
+                </label>
+                <input
+                  type="text"
+                  name="subject"
+                  value={contactForm.subject}
+                  onChange={handleInputChange}
+                  className="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-900 focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all"
+                  placeholder="Brief subject"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  Message *
+                </label>
+                <textarea
+                  name="message"
+                  value={contactForm.message}
+                  onChange={handleInputChange}
+                  rows="5"
+                  className={`w-full px-4 py-3 bg-gray-50 border-2 rounded-xl text-gray-900 focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all resize-none ${
+                    errors.message ? 'border-red-500' : 'border-gray-200'
+                  }`}
+                  placeholder="Tell us about your project..."
+                />
+                {errors.message && <p className="text-red-500 text-sm mt-1 flex items-center gap-1"><AlertCircle size={14} />{errors.message}</p>}
+              </div>
+
+              <button
+                type="button"
+                onClick={handleContactSubmit}
+                disabled={isSubmitting}
+                className={`w-full py-4 px-6 rounded-xl font-bold text-lg transition-all duration-300 flex items-center justify-center gap-2 ${
+                  isSubmitting
+                    ? 'bg-gray-400 cursor-not-allowed text-white'
+                    : 'bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-white shadow-xl hover:shadow-2xl transform hover:scale-105'
+                }`}
+              >
+                {isSubmitting ? 'Sending...' : (
+                  <>
+                    Send Message
+                    <Send size={20} />
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* Why Choose UMG Section */}
+          <div className="space-y-8">
+            <div className="bg-white rounded-3xl p-8 lg:p-10 border-2 border-gray-100 shadow-xl">
+              <h3 className="text-3xl font-black mb-8 text-gray-900">
+                Why Choose UMG?
+              </h3>
+              
+              <div className="space-y-6">
+                {[
+                  {
+                    icon: Users,
+                    title: "Expert Team",
+                    description: "Our experienced professionals bring decades of mining expertise to every project."
+                  },
+                  {
+                    icon: Zap,
+                    title: "Modern Equipment",
+                    description: "State-of-the-art machinery and technology ensure efficient and safe operations."
+                  },
+                  {
+                    icon: MapPin,
+                    title: "Regional Coverage",
+                    description: "Comprehensive mining services across West Africa with local expertise."
+                  },
+                  {
+                    icon: Shield,
+                    title: "Safety First",
+                    description: "Committed to the highest safety standards and environmental protection."
+                  }
+                ].map((item, idx) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={idx} className="flex items-start gap-4 group">
+                      <div className="w-12 h-12 bg-gradient-to-br from-yellow-400 to-amber-500 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform shadow-lg">
+                        <Icon size={24} className="text-white" />
+                      </div>
+                      <div>
+                        <h4 className="text-lg font-bold text-gray-900 mb-2">{item.title}</h4>
+                        <p className="text-gray-600 text-sm leading-relaxed">{item.description}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Emergency Contact */}
+            <div className="bg-gradient-to-br from-red-50 to-red-100 border-2 border-red-200 rounded-2xl p-6 shadow-lg">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 bg-red-500 rounded-xl flex items-center justify-center animate-pulse shadow-lg">
+                  <AlertCircle size={24} className="text-white" />
+                </div>
+                <h4 className="text-xl font-bold text-red-800">Emergency Contact</h4>
+              </div>
+              <p className="text-red-700 text-sm mb-3">
+                For urgent mining emergencies or safety concerns, call our 24/7 emergency line:
+              </p>
+              <p className="text-red-900 font-bold text-2xl">
+                +226 70 XX XX XX
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Map Section */}
+        <div className="pb-20">
+          <h3 className="text-4xl font-black mb-8 text-center text-gray-900">
+            Find Us on the Map
+          </h3>
+          <div className="bg-white rounded-3xl overflow-hidden border-2 border-gray-100 shadow-2xl">
+            <iframe
+              title="Google Map - Ouagadougou, Burkina Faso"
+              src="https://www.google.com/maps?q=Ouagadougou,+Burkina+Faso&output=embed"
+              width="100%"
+              height="500"
+              style={{ border: 0 }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 

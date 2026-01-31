@@ -1,124 +1,110 @@
 'use client'
 
-import React, { useEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
+import Link from 'next/link'
 
-const newsData = [
+const projects = [
   {
-    title: 'New Mining Project Launched',
-    date: '2024-06-01',
-    description: 'Unified Mining Group launches a new mining project in Burkina Faso, aiming for sustainable and efficient extraction.',
-    link: '/news/project-launched'
+    title: "Gold Mine Expansion Project",
+    location: "Burkina Faso",
+    description: "Successful completion of exploration drilling for major gold mine expansion, identifying significant mineral reserves.",
+    image: "/img/drill.png",
+    date: "2024"
   },
   {
-    title: 'UMG Receives Safety Award',
-    date: '2024-05-15',
-    description: 'UMG has been recognized for outstanding safety practices in the mining industry, setting new standards for the region.',
-    link: '/news/safety-award'
+    title: "Grade Control Excellence",
+    location: "West Africa",
+    description: "Implemented advanced grade control systems resulting in 25% improvement in ore recovery rates.",
+    image: "/img/ag1.png",
+    date: "2024"
   },
   {
-    title: 'Expansion in West Africa',
-    date: '2024-04-28',
-    description: 'UMG expands its operations to new sites across West Africa, bringing innovation and expertise to more communities.',
-    link: '/news/expansion'
-  },
-  {
-    title: 'Innovation in Mining Technology',
-    date: '2024-04-10',
-    description: 'UMG introduces cutting-edge technology to improve efficiency and reduce environmental impact in mining operations.',
-    link: '/news/innovation'
-  },
- 
+    title: "Sustainable Mining Initiative",
+    location: "Regional",
+    description: "Leading environmental compliance and rehabilitation programs across multiple mining sites.",
+    image: "/img/fde.png",
+    date: "2024"
+  }
 ]
 
 export default function News() {
-  const scrollRef = useRef(null)
-  const [isScrolling, setIsScrolling] = useState(true)
-
-  useEffect(() => {
-    const scrollContainer = scrollRef.current
-    if (!scrollContainer || !isScrolling) return
-
-    const scroll = () => {
-      if (scrollContainer.scrollLeft >= scrollContainer.scrollWidth - scrollContainer.clientWidth) {
-        scrollContainer.scrollLeft = 0
-      } else {
-        scrollContainer.scrollLeft += 1
-      }
-    }
-
-    const interval = setInterval(scroll, 30)
-    return () => clearInterval(interval)
-  }, [isScrolling])
-
-  const handleMouseEnter = () => setIsScrolling(false)
-  const handleMouseLeave = () => setIsScrolling(true)
-
   return (
-    <section className="my-8 sm:my-12 lg:my-16 px-4 sm:px-6 lg:px-8">
-      {/* Barre dégradée */}
-      <div
-        className="w-full py-3 sm:py-4 px-4 sm:px-6 lg:px-8 mb-6 sm:mb-8 rounded"
-        style={{
-          background: 'linear-gradient(90deg, #f59e42 0%, #fbbf24 50%, #f59e42 100%)',
-          color: '#fff',
-          fontWeight: 700,
-          fontSize: 'clamp(1.25rem, 2.5vw, 1.5rem)',
-          letterSpacing: '0.05em'
-        }}
-      >
-        News
-      </div>
-
-      {/* Carrousel de textes défilants */}
-      <div className="relative">
-        <div 
-          ref={scrollRef}
-          className="overflow-x-auto scrollbar-hide"
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
-          style={{
-            scrollbarWidth: 'none',
-            msOverflowStyle: 'none',
-            WebkitScrollbar: { display: 'none' }
-          }}
+    <section className="py-16 sm:py-24 lg:py-32 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-12 sm:mb-16"
         >
-          <div className="flex gap-4 sm:gap-6 lg:gap-8 pb-4" style={{ width: 'max-content' }}>
-            {/* Dupliquer les éléments pour un défilement continu */}
-            {[...newsData, ...newsData].map((item, idx) => (
-              <div
-                key={idx}
-                className="flex-shrink-0 w-64 sm:w-72 lg:w-80 bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between"
-                style={{ minWidth: '16rem' }}
-              >
-                <div className="p-4 sm:p-5 lg:p-6 flex flex-col items-start h-full">
-                  <h3 className="font-heading-primary text-base sm:text-lg font-bold mb-2 text-gray-900 line-clamp-2">
-                    {item.title}
-                  </h3>
-                  <span className="text-xs sm:text-sm text-gray-500 mb-3">{item.date}</span>
-                  <p className="text-sm sm:text-base text-gray-700 mb-4 sm:mb-6 flex-grow line-clamp-3">
-                    {item.description}
-                  </p>
-                  <a
-                    href={item.link}
-                    className="mt-auto w-full sm:w-auto text-center border border-black text-black px-3 sm:px-4 py-2 rounded font-button font-semibold bg-transparent hover:bg-black hover:text-white transition-colors duration-200 text-sm sm:text-base"
-                  >
-                    En savoir plus
-                  </a>
+          <span className="inline-block px-4 py-2 bg-amber-500 text-slate-900 font-bold text-xs sm:text-sm uppercase tracking-widest mb-4">
+            Recent Projects
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 mb-4">
+            Latest Achievements
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto">
+            Discover our recent successes in mining operations across West Africa
+          </p>
+        </motion.div>
+
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12">
+          {projects.map((project, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.1, duration: 0.6 }}
+              className="group bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-all"
+            >
+              {/* Image */}
+              <div className="relative h-48 sm:h-64 overflow-hidden">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/50 to-transparent" />
+
+                {/* Date Badge */}
+                <div className="absolute top-4 right-4">
+                  <span className="px-3 py-1 bg-amber-500 text-slate-900 font-bold text-xs rounded-full">
+                    {project.date}
+                  </span>
+                </div>
+
+                {/* Location */}
+                <div className="absolute bottom-4 left-4">
+                  <span className="text-amber-500 font-semibold text-sm">
+                    {project.location}
+                  </span>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-        
-        {/* Indicateurs de défilement (optionnel) */}
-        <div className="flex justify-center mt-4 space-x-2">
-          {newsData.map((_, idx) => (
-            <div 
-              key={idx}
-              className="w-2 h-2 rounded-full bg-gray-300 animate-pulse"
-              style={{ animationDelay: `${idx * 0.2}s` }}
-            />
+
+              {/* Content */}
+              <div className="p-6">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-3">
+                  {project.title}
+                </h3>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
+                  {project.description}
+                </p>
+              </div>
+            </motion.div>
           ))}
+        </div>
+
+        {/* CTA */}
+        <div className="text-center">
+          <Link
+            href="/projects"
+            className="inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base rounded-lg transition-all"
+          >
+            View All Projects
+          </Link>
         </div>
       </div>
     </section>

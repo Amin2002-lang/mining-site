@@ -1,93 +1,144 @@
 "use client";
 
-import { useState } from 'react';
-import SideMenu from '../../components/SM';
+import { useEffect, useState } from "react";
+import { motion } from 'framer-motion';
+import PageHero from '../../components/PageHero';
+import Link from 'next/link';
 
 function OurProjectPage() {
-  const [activeMenuItem, setActiveMenuItem] = useState('our-Project');
-  // Play/pause state for each image (for demo, not controlling real video)
-  const [playing, setPlaying] = useState([false, false]);
-  const togglePlay = idx => {
-    setPlaying(prev => prev.map((v, i) => i === idx ? !v : v));
+  const [popup, setPopup] = useState({ visible: false, project: null, imageIndex: 0 });
+  const [projectImages, setProjectImages] = useState([]);
+
+  useEffect(() => {
+    const fetchImages = async () => {
+      const res = await fetch("/api/images?category=project");
+      const data = await res.json();
+      setProjectImages(data);
+    };
+
+    fetchImages();
+  }, []);
+
+  const openPopup = (project) => {
+    setPopup({ visible: true, project, imageIndex: 0 });
+  };
+
+  const closePopup = () => {
+    setPopup({ visible: false, project: null, imageIndex: 0 });
   };
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Full Screen Hero Image - Responsive Heights */}
-      <div className="relative h-[50vh] sm:h-[60vh] lg:h-[70vh] w-full overflow-hidden flex items-center justify-center">
-        <img 
-          src="/img/devv.png" 
-          alt="Our Company" 
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-      </div>
+      <PageHero
+        title="Our Projects"
+        subtitle="Portfolio"
+        image="/img/umg.jpg"
+      />
 
-      {/* Main Content Section - Responsive Container */}
-      <div className="container mx-auto sm:mx-7 px-4 py-6 sm:py-10 lg:py-24">
-        <div className="flex flex-col lg:flex-row gap-6 lg:gap-12">
-          
-          {/* Side Menu - Reusable Component */}
-          <div className="w-full lg:w-1/12 order-2 lg:order-1">
-            <div className="lg:sticky lg:top-8">
-              <SideMenu activeMenuItem={activeMenuItem} setActiveMenuItem={setActiveMenuItem} />
-            </div>
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl font-bold text-slate-900 mb-6">
+              Recent Achievements
+            </h2>
+            <p className="text-slate-600 text-lg max-w-3xl mx-auto">
+              Showcasing our expertise in mining, drilling, and sustainable development across West Africa
+            </p>
+          </motion.div>
+
+          {/* Projects Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            {projectImages.map((img, idx) => (
+              <motion.div
+                key={img.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1 }}
+                className="group cursor-pointer"
+                onClick={() => openPopup({ title: img.name, images: [img.url], description: img.description })}
+              >
+                <div className="relative h-80 overflow-hidden rounded-lg shadow-lg">
+                  <img
+                    src={img.url}
+                    alt={img.name || "Project"}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+
+                  <div className="absolute bottom-0 left-0 right-0 p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform">
+                    <h3 className="text-xl font-bold text-white mb-2">
+                      {img.name || "Project"}
+                    </h3>
+                    <p className="text-slate-300 text-sm line-clamp-2">
+                      {img.description || "View project details"}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
           </div>
 
-          {/* Content Area - Team Members in Column, Image Left, Text Right */}
-     <div className="w-full lg:w-10/12 relative order-1 lg:order-2 mt-[-3rem] lg:mt-[-9rem] z-[20]">
-               
-            <div className="max-w-full lg:max-w-12xl bg-white p-2 sm:p-0">
-              
-              {/* Titre et description */}
-              <div className="mb-8 lg:mb-12">
-                <h2 className="mb-3 lg:mb-4 font-bold px-2 sm:px-5 py-2 sm:py-5 text-sm sm:text-base">
-                  OUR PROJECTS
-                </h2>
-                <h1 className="px-2 sm:px-5 text-xl sm:text-2xl md:text-2xl lg:text-[2rem] xl:text-[3rem] font-bold leading-[1.05] tracking-tight max-w-4xl mb-4 lg:mb-15 mt-1">
-                  Discover Our Recent Achievements
-                </h1>
-                <p className="px-2 sm:px-5 text-base sm:text-lg lg:text-xl text-gray-700 leading-relaxed mb-6 lg:mb-8">
-                  Unified Mining Group is proud to present a selection of our most significant projects, showcasing our expertise in mining, drilling, and sustainable development across West Africa. Explore our work and see how we deliver value and innovation for our clients and communities.
-                </p>
-              </div>
-
-              {/* Liste des projets */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {/* Projet 1 */}
-                <div className="bg-white border border-gray-200 rounded-xl shadow-lg p-4 flex flex-col items-center">
-                  <img src="/img/sites.jpg" alt="Project 1" className="w-full h-56 object-cover rounded-lg mb-4" />
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">Gold Mine Expansion</h3>
-                  <p className="text-gray-700 text-base mb-4 text-center">Major expansion of an open-pit gold mine, including grade control drilling, blasting, and haulage operations in Burkina Faso.</p>
-                  <button className="bg-yellow-400 hover:bg-yellow-500 text-white font-bold py-2 px-6 rounded-full transition">En savoir plus</button>
-                </div>
-                {/* Projet 2 */}
-                <div className="bg-white border border-gray-200 rounded-xl shadow-lg p-4 flex flex-col items-center">
-                  <img src="/img/product.jpg" alt="Project 2" className="w-full h-56 object-cover rounded-lg mb-4" />
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">Exploration Drilling Campaign</h3>
-                  <p className="text-gray-700 text-base mb-4 text-center">Comprehensive drilling campaign for mineral exploration, using advanced techniques to maximize resource discovery and minimize impact.</p>
-                  <button className="bg-yellow-400 hover:bg-yellow-500 text-white font-bold py-2 px-6 rounded-full transition">En savoir plus</button>
-                </div>
-                {/* Projet 3 */}
-                <div className="bg-white border border-gray-200 rounded-xl shadow-lg p-4 flex flex-col items-center">
-                  <img src="/img/evd.png" alt="Project 3" className="w-full h-56 object-cover rounded-lg mb-4" />
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">Community Water Initiative</h3>
-                  <p className="text-gray-700 text-base mb-4 text-center">Development of sustainable water supply systems for local communities near mining sites, improving quality of life and health.</p>
-                  <button className="bg-yellow-400 hover:bg-yellow-500 text-white font-bold py-2 px-6 rounded-full transition">En savoir plus</button>
-                </div>
-                {/* Projet 4 */}
-                <div className="bg-white border border-gray-200 rounded-xl shadow-lg p-4 flex flex-col items-center">
-                  <img src="/img/sli.png" alt="Project 4" className="w-full h-56 object-cover rounded-lg mb-4" />
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">Eco-Friendly Tailings Management</h3>
-                  <p className="text-gray-700 text-base mb-4 text-center">Implementation of innovative tailings storage and management solutions to ensure environmental protection and regulatory compliance.</p>
-                  <button className="bg-yellow-400 hover:bg-yellow-500 text-white font-bold py-2 px-6 rounded-full transition">En savoir plus</button>
-                </div>
-              </div>
+          {/* Empty State */}
+          {projectImages.length === 0 && (
+            <div className="text-center py-20">
+              <p className="text-slate-500 text-lg">No projects available at the moment</p>
             </div>
+          )}
+
+          {/* Location Link */}
+          <div className="text-center mt-16">
+            <Link href="/projects/location" className="inline-block px-8 py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg transition-colors">
+              View Project Locations
+            </Link>
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Modal */}
+      {popup.visible && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/95 p-4" onClick={closePopup}>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="relative w-full max-w-4xl bg-white rounded-lg p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={closePopup}
+              className="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors"
+            >
+              ✕
+            </button>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="relative h-96 bg-slate-100 rounded-lg overflow-hidden">
+                <img
+                  src={popup.project.images[popup.imageIndex]}
+                  alt={popup.project.title}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+
+              <div>
+                <h2 className="text-3xl font-bold text-slate-900 mb-4">
+                  {popup.project.title}
+                </h2>
+                <p className="text-slate-700 leading-relaxed">
+                  {popup.project.description || "Detailed project information showcasing our commitment to excellence and innovation in the mining industry."}
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      )}
     </div>
   );
-};
+}
 
 export default OurProjectPage;

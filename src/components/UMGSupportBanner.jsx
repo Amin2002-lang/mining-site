@@ -1,108 +1,180 @@
 'use client'
 
-import React, { useState } from 'react'
+import React from 'react'
+import { motion } from 'framer-motion'
+import Link from 'next/link'
 
-const imageData = [
+const services = [
   {
-    src: "/img/devv.png",
-    alt: "Mining Equipment 1",
-    label: "Our Service",
-    link: "/services"
+    title: "Exploration Drilling",
+    description: "Advanced drilling services to identify and evaluate mineral deposits with precision.",
+    image: "/img/ertg.jpg"
   },
   {
-    src: "/img/devvi.png",
-    alt: "Mining Equipment 2",
-    label: "Our Project",
-    link: "/projects"
+    title: "Production Drilling",
+    description: "Optimized drilling solutions for efficient resource extraction and grade control.",
+    image: "/img/ertd.jpg"
   },
   {
-    src: "/img/hero.png",
-    alt: "Mining Equipment 3",
-    label: "Ask for Quote",
-    link: "/contact"
+    title: "Load & Haul",
+    description: "Complete transport and material handling solutions with modern fleet.",
+    image: "/img/fdf.jpg"
+  },
+  {
+    title: "TSF Construction",
+    description: "Tailings storage facilities built to international environmental standards.",
+    image: "/img/grt.jpg"
   }
 ]
 
+const stats = [
+  { count: "5+", label: "Years of Excellence" },
+  { count: "200+", label: "Successful Projects" },
+  { count: "500+", label: "Dedicated Professionals" }
+]
+
 export default function UMGSupportBanner() {
-  // Play/pause state for each image (for demo, not controlling real video)
-  const [playing, setPlaying] = useState([false, false, false])
-
-  const togglePlay = idx => {
-    setPlaying(prev => prev.map((v, i) => i === idx ? !v : v))
-  }
-
   return (
-    <>
-      <section className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 my-8 sm:my-8 lg:my-15">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start lg:items-center">
-          <div className="order-1 lg:order-1">
-            <h1 className="text-xl sm:text-2xl lg:text-5xl font-heading-primary font-bold mb-3 sm:mb-4 leading-tight">
-              Unified Mining Group: Your Trusted Mining Partner
-              We offer some machinery for mining projects !
-            </h1>
-          </div>
-          <div className="order-2 lg:order-2">
-            <p className=" text-xl sm:text-2xl lg:text-xl font-body-primary text-sm sm:text-base text-gray-700 mb-4 sm:mb-6 leading-relaxed">
-              You need any support for surface mining operations ?
-              Any need in mining equipments ? We can provide what you need.
-
-              UMG is lending a part of its mining fleet, with or without experts to support you.
-              Just contact-us and get access to the best pieces of equipments
-              you can possibly find for all your surface mining projects,
-              to rent out our machines and get great support with our experts !
-            </p>
-            <a
-              href="/about"
-              className="border border-black text-black px-4 sm:px-5 py-2 sm:py-2.5 rounded font-button font-semibold bg-transparent hover:bg-black hover:text-white transition-colors duration-200 text-sm sm:text-base inline-block text-center"
+    <div className="bg-white">
+      {/* Company Overview */}
+      <section className="py-16 sm:py-24 lg:py-32">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            {/* Text Content */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
             >
-              Learn more
-            </a>
-          </div>
-        </div>
-      </section>
+              <span className="inline-block px-4 py-2 bg-amber-500 text-slate-900 font-bold text-xs sm:text-sm uppercase tracking-widest mb-6">
+                About UMG
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 mb-6 leading-tight">
+                Leading Mining Contractor in West Africa
+              </h2>
+              <p className="text-base sm:text-lg text-slate-600 mb-8 leading-relaxed">
+                Unified Mining Group is a trusted contractor for surface mining and exploration drilling services across Burkina Faso and West Africa. With years of experience and a commitment to excellence, we deliver safe, efficient, and innovative solutions for grade control and drilling operations.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link
+                  href="/about"
+                  className="inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base rounded-lg transition-all"
+                >
+                  Learn More About Us
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 bg-transparent border-2 border-slate-900 hover:bg-slate-900 hover:text-white text-slate-900 font-bold text-sm sm:text-base rounded-lg transition-all"
+                >
+                  Get in Touch
+                </Link>
+              </div>
+            </motion.div>
 
-
-
-      {/* Nouvelle section pour les images */}
-      <section className="max-w-8xl xl:max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 my-8 sm:my-10 lg:my-25">
-        <div className="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 sm:items-center sm:justify-items-center">
-          {imageData.map((img, idx) => (
-            <a
-              key={img.alt}
-              href={img.link}
-              className="relative w-full h-48 sm:h-56 md:h-64 lg:h-67 rounded overflow-hidden group block"
+            {/* Image */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="relative h-64 sm:h-96 lg:h-[500px] rounded-lg overflow-hidden shadow-2xl"
             >
               <img
-                src={img.src}
-                alt={img.alt}
-                className="w-full h-full object-cover rounded transition-transform duration-300 group-hover:scale-105"
+                src="/img/drill.png"
+                alt="Mining Operations"
+                className="w-full h-full object-cover"
               />
-              {/* Overlay for text and play/pause button */}
-              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/50 to-transparent">
-                <div className="flex items-end justify-between w-full p-3 sm:p-4">
-                  <span className="text-white font-heading-primary text-sm sm:text-base font-bold drop-shadow-lg">
-                    {img.label}
-                  </span>
-                  <div className="bg-white/80 hover:bg-white text-black rounded-full p-1 sm:p-1.5 shadow transition ml-2 flex-shrink-0">
-                    {playing[idx] ? (
-                      // Pause icon
-                      <svg width="16" height="16" className="sm:w-4 sm:h-4 md:w-5 md:h-5" fill="none" viewBox="0 0 24 24">
-                        <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/>
-                        <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/>
-                      </svg>
-                    ) : (
-                      // Play icon
-                      <svg width="16" height="16" className="sm:w-4 sm:h-4 md:w-5 md:h-5" fill="none" viewBox="0 0 24 24">
-                        <polygon points="7,5 21,12 7,19" fill="currentColor"/>
-                      </svg>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </a>
-          ))}
+            </motion.div>
+          </div>
         </div>
       </section>
-    </>
+
+      {/* Stats Section */}
+      <section className="py-16 sm:py-20 bg-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12">
+            {stats.map((stat, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1, duration: 0.6 }}
+                className="text-center"
+              >
+                <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-amber-500 mb-3">
+                  {stat.count}
+                </div>
+                <div className="text-base sm:text-lg text-slate-300 font-semibold">
+                  {stat.label}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services Grid */}
+      <section className="py-16 sm:py-24 lg:py-32 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-12 sm:mb-16"
+          >
+            <span className="inline-block px-4 py-2 bg-amber-500 text-slate-900 font-bold text-xs sm:text-sm uppercase tracking-widest mb-4">
+              Our Services
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 mb-4">
+              Comprehensive Mining Solutions
+            </h2>
+            <p className="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto">
+              From exploration to production, we provide complete mining services tailored to your needs
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            {services.map((service, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1, duration: 0.6 }}
+                className="group bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-all"
+              >
+                <div className="relative h-48 sm:h-56 overflow-hidden">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent" />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-3">
+                    {service.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    {service.description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <Link
+              href="/whatwedo/service"
+              className="inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base rounded-lg transition-all"
+            >
+              View All Services
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
   )
 }

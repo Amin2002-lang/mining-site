@@ -1,116 +1,121 @@
 "use client";
 
-
-import { useState } from 'react';
-
+import { motion } from 'framer-motion';
+import PageHero from '../../components/PageHero';
 
 const partners = [
   {
     img: '/img/partners/BE.png',
-    alt: 'Partner 1',
-    name: 'MiningTech Solutions',
-    desc: 'Provider of advanced mining equipment and digital solutions for efficient and safe operations.',
-    button: 'En savoir plus',
+    name: 'Burkina Equipment',
+    description: 'Provider of advanced mining equipment and digital solutions for efficient and safe operations across West Africa.',
+    since: '2018'
   },
   {
     img: '/img/partners/Endeavour.png',
-    alt: 'Partner 2',
-    name: 'WestAfrica Logistics',
-    desc: 'Specialist in logistics and transport for mining projects throughout the region.',
-    button: 'En savoir plus',
+    name: 'Endeavour Mining',
+    description: 'Leading gold producer committed to responsible mining and sustainable development in West Africa.',
+    since: '2019'
   },
   {
     img: '/img/partners/epiroc.png',
-    alt: 'Partner 3',
-    name: 'EcoMining Group',
-    desc: 'Leader in sustainable mining practices and environmental consulting for the extractive industry.',
-    button: 'En savoir plus',
+    name: 'Epiroc',
+    description: 'Global leader in mining and construction equipment, providing innovative solutions for productivity and sustainability.',
+    since: '2020'
   },
   {
     img: '/img/partners/total.png',
-    alt: 'Partner 4',
-    name: 'Burkina Engineering',
-    desc: 'Engineering and construction partner for infrastructure and mining site development.',
-    button: 'En savoir plus',
+    name: 'TotalEnergies',
+    description: 'Multi-energy company providing energy solutions and supporting mining operations with reliable fuel supply.',
+    since: '2017'
   },
-  
 ];
 
 export default function OurPartnersPage() {
-  const [activeMenuItem, setActiveMenuItem] = useState('our-partners');
   return (
     <div className="min-h-screen bg-white">
-      {/* Full Screen Hero Image - Responsive Heights */}
-      <div className="relative h-[50vh] sm:h-[60vh] lg:h-[70vh] w-full overflow-hidden flex items-center justify-center">
-        <img 
-          src="/img/hero.png" 
-          alt="Our Partners" 
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-      </div>
+      <PageHero
+        title="Our Partners"
+        subtitle="Collaboration"
+        image="/img/jk.png"
+      />
 
-      
-          
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl font-bold text-slate-900 mb-6">
+              Trusted Partnerships
+            </h2>
+            <p className="text-slate-600 text-lg max-w-3xl mx-auto">
+              We collaborate with industry-leading organizations who share our commitment to excellence, innovation, and sustainable mining practices
+            </p>
+          </motion.div>
 
-          {/* Content Area - Partners Card */}
-          <div className="flex justify-center items-center w-full px-4 py-6 sm:py-10 lg:py-24 mt-[-1rem] lg:mt-[-2rem] z-[20]">
-            <div className="w-full max-w-5xl mt-[-3rem] lg:mt-[-6rem] z-[20]">
-              {/* Titre et description */}
-            <div className="bg-white rounded-lg ">
-            <div className="p-6 sm:p-8 lg:p-12"></div>
-              <div className="mb-12">
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-                  OUR PARTNERS
-                </h2>
-             
-                  <p className="text-base sm:text-lg text-gray-700">
-                  Unified Mining Group is proud to work with a network of reliable partners and suppliers who share our values of quality, safety, and innovation. Discover some of the organizations that help us deliver outstanding results across West Africa.
-                </p>
-              </div>
+          {/* Partners List */}
+          <div className="space-y-12">
+            {partners.map((partner, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1 }}
+                className="bg-slate-50 rounded-lg overflow-hidden"
+              >
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 p-8">
+                  <div className="flex items-center justify-center bg-white rounded-lg p-8">
+                    <img
+                      src={partner.img}
+                      alt={partner.name}
+                      className="max-w-full max-h-32 object-contain"
+                    />
+                  </div>
 
-              {/* Grille des partenaires optimisée */}
-              <div className="relative w-full">
-                <style>{`
-                  @keyframes scroll-x {
-                    0% { transform: translateX(0); }
-                    100% { transform: translateX(-50%); }
-                  }
-                `}</style>
-                <div
-                  className="flex gap-8 py-4 snap-x snap-mandatory"
-                  style={{
-                    width: 'max-content',
-                    animation: 'scroll-x 30s linear infinite',
-                  }}
-                >
-                    {/* Affichage simple de la liste des partenaires sans duplication */}
-                    {partners.map((p, idx) => {
-                      const offset = idx % 2 === 0 ? '-mt-4' : 'mt-8';
-                      const extraSpace = idx === 0 ? 'mr-10' : '';
-                      return (
-                        <div
-                          key={p.name + idx}
-                          className={`snap-start relative group bg-white border border-gray-200 rounded-3xl shadow-lg flex flex-col items-center transition-transform duration-300 hover:scale-105 cursor-pointer min-w-[260px] h-[400px] p-6 ${offset} ${extraSpace}`}
-                        >
-                          <div className="w-28 h-28 rounded-full bg-white flex items-center justify-center mb-4 border-4 border-gray-200 transition-all overflow-hidden">
-                            <img src={p.img} alt={p.alt} className="w-full h-full object-cover rounded-full" />
-                          </div>
-                          <h3 className="text-2xl font-extrabold text-gray-800 mb-1 text-center transition">{p.name}</h3>
-                          <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-3xl p-6 backdrop-blur-sm">
-                            <p className="text-gray-700 text-base mb-4 text-center">{p.desc}</p>
-                            <button className="bg-gray-800 hover:bg-gray-900 text-white font-bold py-2 px-8 rounded-full shadow-lg transition-all duration-200">{p.button}</button>
-                          </div>
-                        </div>
-                      );
-                    })}
+                  <div className="md:col-span-2 flex flex-col justify-center">
+                    <div className="flex items-center gap-4 mb-4">
+                      <h3 className="text-2xl font-bold text-slate-900">{partner.name}</h3>
+                      <span className="px-3 py-1 bg-amber-100 text-amber-800 text-sm font-semibold rounded-full">
+                        Since {partner.since}
+                      </span>
+                    </div>
+                    <p className="text-slate-600 leading-relaxed text-lg">
+                      {partner.description}
+                    </p>
+                  </div>
                 </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Partnership Benefits */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-20 bg-slate-900 p-10 rounded-lg text-white"
+          >
+            <h3 className="text-3xl font-bold mb-6 text-center">Why Partner With UMG?</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+              <div>
+                <h4 className="text-xl font-bold mb-3">Expert Network</h4>
+                <p className="text-slate-300">Access to specialized expertise and resources across West Africa</p>
               </div>
+              <div>
+                <h4 className="text-xl font-bold mb-3">Growth Opportunities</h4>
+                <p className="text-slate-300">Expand your reach and capabilities in the mining sector</p>
               </div>
+              <div>
+                <h4 className="text-xl font-bold mb-3">Quality Standards</h4>
+                <p className="text-slate-300">Commitment to excellence and innovation in all operations</p>
               </div>
             </div>
-          
-        
-      </div>
-   
+          </motion.div>
+        </div>
+      </section>
+    </div>
   );
 }

@@ -37,7 +37,7 @@ export default function LocationPage() {
                 <h1 className="px-2 sm:px-5 text-xl sm:text-2xl md:text-2xl lg:text-[2rem] xl:text-[3rem] font-bold leading-[1.05] tracking-tight max-w-4xl mb-4 lg:mb-10 mt-1">
                   Find Us in Ouagadougou, Burkina Faso
                 </h1>
-                <p className="px-2 sm:px-5 text-base sm:text-lg lg:text-xl text-gray-700 leading-relaxed mb-6 lg:mb-8">
+                <p className="text-sm sm:text-base leading-relaxed text-slate-700 mb-4">
                   Unified Mining Group headquarters is located in the heart of Ouagadougou. Here you can find our main office, meet our team, and discover how we support mining and development projects across West Africa.
                 </p>
               </div>
