@@ -7,14 +7,10 @@ import Footer from '../components/Footer';
 
 export default function ClientLayout({ children }) {
   const pathname = usePathname();
-  // Masquer NavBar et Footer pour l'admin dashboard ET les pages d'auth
-  const isExcluded =
-    pathname?.startsWith('/admin-dashboard') ||
-    pathname === '/login' ||
-    pathname === '/register' ||
-    pathname === '/verify-email';
+  // Masquer NavBar et Footer si on est dans l'admin dashboard ou sur login/register
+  const hideLayout = pathname?.startsWith('/admin-dashboard') || pathname === '/login' || pathname === '/register' || pathname === '/verify-email';
 
-  if (isExcluded) {
+  if (hideLayout) {
     return <main className="bg-slate-50 min-h-screen">{children}</main>;
   }
 
