@@ -1,12 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
-:root {
-  /* Fonts from Dashboard/Main */
+@theme {
+  /* Fonts */
   --font-heading: 'Outfit', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-body: var(--font-inter), 'Inter', sans-serif;
+  --font-title: var(--font-bebas), 'Bebas Neue', cursive;
 
-  /* Colors from Dashboard/Main */
+  /* Colors */
   --color-bg-main: #0f172a;
   --color-bg-secondary: #1e293b;
   --color-text-light: #ffffff;
@@ -19,95 +20,111 @@
   --color-border: #374151;
   --color-border-light: #e5e7eb;
   --color-blue-strong: #1e3a8a;
-
-  /* Additional variables from herosection if needed */
-  /* herosection uses Bebas Neue for titles */
-  --font-title: 'Bebas Neue', cursive;
-
-  /* Text Sizes from herosection */
-  --text-xs: 0.75rem;
-  /* 12px */
-  --text-sm: 0.875rem;
-  /* 14px */
-  --text-base: 1rem;
-  /* 16px */
-  --text-lg: 1.125rem;
-  /* 18px */
-  --text-xl: 1.25rem;
-  /* 20px */
-  --text-2xl: 1.5rem;
-  /* 24px */
-  --text-3xl: 1.875rem;
-  /* 30px */
-  --text-4xl: 2.25rem;
-  /* 36px */
-  --text-5xl: 3rem;
-  /* 48px */
-  --text-6xl: 3.75rem;
-  /* 60px */
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* Base styles */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg-main);
+    color: var(--color-text-light);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  .font-title {
+    font-family: var(--font-title);
+  }
 }
 
-body {
-  font-family: var(--font-body);
-  background-color: var(--color-bg-main);
-  color: var(--color-text-light);
+/* Custom Component Utilities */
+@layer components {
+  .glass-card {
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+
+  .glass-nav {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .btn-primary {
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+    color: #0f172a;
+    font-weight: 700;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px -10px rgba(245, 158, 11, 0.3);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #f97316 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  /* Keeping Outfit as default heading, Bebas can be used specifically */
+/* Utilities */
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .animated-bar {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .animated-bar::before {
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-color: var(--color-highlight-hover);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: draw-bar 5s ease-out infinite alternate;
+  }
 }
 
-/* Glass effect utilities */
-.glass-card {
-  background: rgba(15, 23, 42, 0.5);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-}
-
-.glass-nav {
-  background: rgba(15, 23, 42, 0.8);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.btn-primary {
-  padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
-  color: #0f172a;
-  font-weight: 700;
-  border-radius: 0.75rem;
-  transition: all 0.3s ease;
-  box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.2);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  cursor: pointer;
-}
-
-.btn-primary:hover {
-  transform: scale(1.02);
-  box-shadow: 0 20px 40px -10px rgba(245, 158, 11, 0.3);
-}
-
-.text-gradient {
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #f97316 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+@keyframes draw-bar {
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* Custom scrollbar */
@@ -126,40 +143,4 @@ h6 {
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(245, 158, 11, 0.5);
-}
-
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.animated-bar {
-  position: relative;
-  overflow: hidden;
-}
-
-.animated-bar::before {
-  content: "";
-  position: absolute;
-  height: 100%;
-  width: 100%;
-  background-color: var(--color-highlight-hover);
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: draw-bar 5s ease-out infinite alternate;
-}
-
-@keyframes draw-bar {
-  to {
-    transform: scaleX(1);
-  }
-}
-
-/* Hero Section Specific Font Support */
-.font-title {
-  font-family: var(--font-title), sans-serif;
 }
