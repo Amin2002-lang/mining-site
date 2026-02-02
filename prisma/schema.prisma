@@ -7,52 +7,49 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Table pour les articles/news
 model News {
   id           Int      @id @default(autoincrement())
   title        String
   content      String
-  eventDate    DateTime @default(now()) // Event date field
-  mainImageUrl String?  // Optional field to store a single image URL
-  images       Image[]  // Relation vers les images
+  eventDate    DateTime @default(now())
+  mainImageUrl String?
   createdAt    DateTime @default(now())
+  images       Image[]
 }
 
-// Table pour les images liées aux articles
 model Image {
   id          Int      @id @default(autoincrement())
   url         String
-  name        String?  // Optional name for the image
-  category    String   // Category of the image (e.g., "equipment", "project", "service")
-  description String?  // Optional description for the image
-  news        News?    @relation(fields: [newsId], references: [id])
+  name        String?
+  category    String
+  description String?
   newsId      Int?
   createdAt   DateTime @default(now())
+  news        News?    @relation(fields: [newsId], references: [id])
+
+  @@index([newsId], map: "Image_newsId_fkey")
 }
 
-// Table pour les messages/contact
 model Message {
   id            Int      @id @default(autoincrement())
   name          String
   email         String
-  phone         String?  // Optional phone number
-  company       String?  // Optional company name
-  subject       String?  // Optional subject
+  phone         String?
+  company       String?
+  subject       String?
   message       String
-  contactReason String?  // Optional reason for contact
+  contactReason String?
   createdAt     DateTime @default(now())
 }
 
-// Table for users
-// Table for users
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
-  password  String
-  firstName String?
-  lastName  String?
+  id                Int       @id @default(autoincrement())
+  email             String    @unique
+  password          String
+  firstName         String?
+  lastName          String?
   emailVerified     DateTime?
   verificationToken String?
-  role              String   @default("Editor")
-  createdAt         DateTime @default(now())
+  role              String    @default("Editor")
+  createdAt         DateTime  @default(now())
 }
