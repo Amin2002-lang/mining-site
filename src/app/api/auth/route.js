@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import { cookies } from 'next/headers';
 
-const SECRET_KEY = process.env.JWT_SECRET || 'votre_super_secret_jwt_key_changez_moi';
+const SECRET_KEY = process.env.JWT_SECRET || 'votre_super_secret_jwt_key_changez_moi'; // Secret key for JWT
 
 export async function POST(request) {
   try {
