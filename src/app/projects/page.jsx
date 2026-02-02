@@ -11,9 +11,19 @@ function OurProjectPage() {
 
   useEffect(() => {
     const fetchImages = async () => {
-      const res = await fetch("/api/images?category=project");
-      const data = await res.json();
-      setProjectImages(data);
+      try {
+        const res = await fetch("/api/images?category=project");
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          setProjectImages(data);
+        } else {
+          console.error("Data is not an array:", data);
+          setProjectImages([]);
+        }
+      } catch (error) {
+        console.error("Fetch error:", error);
+        setProjectImages([]);
+      }
     };
 
     fetchImages();
