@@ -57,7 +57,7 @@ export async function POST(request) {
     );
 
     // 4. Définir le Cookie (HttpOnly pour sécurité max)
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     cookieStore.set('token', token, {
       httpOnly: true, // Inaccessible via JS client (XSS protection)
       secure: process.env.NODE_ENV === 'production', // HTTPS only en prod
